@@ -45,10 +45,10 @@ Configurado e conferido nos dois projetos:
   ensaiada; monitor HTTPS público fica para a publicação do site.
 - GitHub environments staging/production, Variables públicas (incluindo URLs Run),
   deploy restrito a main e WIF restrito ao repositório `1400597312`, proprietário
-  `85701210`, main e environment correspondente. Produção exige revisão de
-  `RodrigoVanzelotti` e impede self-review. Main exige PR, uma aprovação e CI `check`,
-  sem force push ou exclusão. É necessário outro participante autorizado para
-  revisar PRs e para o fluxo de aprovação sem self-review.
+  `85701210`, main e environment correspondente. Por solicitação do único
+  responsável, produção mantém aprovação manual de `RodrigoVanzelotti` e permite
+  self-review. Main exige PR e CI `check`, com zero aprovações obrigatórias,
+  sem revisão obrigatória de Code Owners/último push, force push ou exclusão.
 
 Segredos: chave Stripe test local validada pela API, guardada em staging na
 versão `1`. Destino Stripe test `we_1UYEBDLvB10UbkB6RPoFkljK` criado na URL

@@ -545,20 +545,22 @@ Se a política da organização impedir `allUsers`, resolva a exposição públi
    e entre em **Settings → Environments → New environment**.
 2. Crie `staging` e depois `production`, com esses nomes exatos.
 3. Em **production → Deployment protection rules**, habilite **Required reviewers**,
-   selecione um responsável autorizado e marque **Prevent self-review**. Planeje
-   que outra pessoa aprove quando quem iniciou o deploy estiver na lista de revisores.
+   selecione `RodrigoVanzelotti` e deixe **Prevent self-review** desmarcado.
+   Como o projeto tem um único responsável, ele pode aprovar o próprio deploy;
+   a etapa manual de aprovação de produção permanece habilitada.
 4. Em **Deployment branches and tags**, permita somente a branch `main` nos dois
    environments.
 5. Em **Settings → Rules → Rulesets** ou **Branches**, proteja `main` exigindo PR,
-   revisão e o check de CI correspondente. Confira o nome do check na primeira
-   execução; não selecione um nome inventado.
+   com **zero aprovações obrigatórias**, sem revisão obrigatória de Code Owners
+   ou da última atualização, e mantenha o check de CI correspondente obrigatório.
+   Confira o nome do check na primeira execução; não selecione um nome inventado.
 
 Se o plano GitHub não disponibilizar aprovação de environment, mantenha o deploy
 de produção desabilitado até haver aprovação equivalente. Não considere o YAML
 como prova de que as proteções da conta estão ativas.
 [Configurar environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).
 
-No repositório, habilite Actions e crie os environments `staging` e `production`. Restrinja deploys à branch `main`, exija revisão de PR e torne obrigatório o job `check` do workflow CI nas execuções de PR. O deploy reutilizável pode exibi-lo como `ci / check`; confira o contexto de PR ao configurar a proteção. Exija revisores no environment de produção e impeça self-review; se o plano não suportar essa proteção, mantenha CD de produção desabilitado até definir aprovação equivalente. Esses controles são configurações do GitHub e não são ativados apenas por adicionar YAML.
+No repositório, habilite Actions e crie os environments `staging` e `production`. Restrinja deploys à branch `main`, mantenha PR sem aprovação obrigatória e torne obrigatório o job `check` do workflow CI nas execuções de PR. O deploy reutilizável pode exibi-lo como `ci / check`; confira o contexto de PR ao configurar a proteção. Em produção, mantenha a aprovação manual de `RodrigoVanzelotti` com self-review permitido; se o plano não suportar essa proteção, mantenha CD de produção desabilitado até definir aprovação equivalente. Esses controles são configurações do GitHub e não são ativados apenas por adicionar YAML.
 
 O código adiciona:
 
@@ -988,7 +990,7 @@ Crie o site Hosting padrão em cada projeto. `GCP_REGION=southamerica-east1` e
 `CLOUD_RUN_SERVICE=fundo-centenario` devem corresponder ao rewrite em `firebase.json`.
 Não presumir disponibilidade dos nomes sugeridos ou existência de recursos.
 
-Configure required reviewers, impedir self-review e branch main no environment
+Configure required reviewers, permitir self-review e branch main no environment
 production. Restrinja alterações em workflows/environments/variables. Um dispatch
 production solicita a promoção, mas aprovação deve considerar o resultado staging
 e os gates institucionais. Esses controles exigem configuração real no GitHub.

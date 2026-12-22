@@ -1,15 +1,6 @@
 (() => {
-  const header = document.querySelector(".site-header");
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
-
-  const updateHeader = () => {
-    if (!header || header.classList.contains("header-light")) return;
-    header.classList.toggle("scrolled", window.scrollY > 18);
-  };
-
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
 
   if (menuToggle && mainNav) {
     menuToggle.addEventListener("click", () => {

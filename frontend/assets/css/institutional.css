@@ -25,10 +25,6 @@
   outline-offset: 5px;
 }
 
-.nav a[aria-current="page"]::after {
-  transform: scaleX(1);
-}
-
 .page-intro {
   padding: 112px 0 36px;
   background: var(--white);
@@ -57,34 +53,13 @@
   margin-bottom: 0;
 }
 
-.editorial-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 80px;
-  align-items: start;
-}
-
 .institutional-page h2 {
   font-size: clamp(1.65rem, 3vw, 2.2rem);
   line-height: 1.12;
 }
 
-.page-tint {
-  background: var(--soft-blue);
-}
-
 .responsibility-list {
   margin: 0;
-}
-
-.responsibility-list > div {
-  padding: 22px 0;
-  border-top: 1px solid var(--line);
-}
-
-.responsibility-list > div:first-child {
-  padding-top: 0;
-  border-top: 0;
 }
 
 .responsibility-list dt {
@@ -123,22 +98,18 @@
   font-family: "IBM Plex Mono", monospace;
 }
 
-.supporter-directory {
-  margin-top: 24px;
-}
-
 .supporter-row {
   display: grid;
-  grid-template-columns: 230px 1fr;
-  gap: 36px;
-  padding: 36px 0;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 24px;
+  padding: 20px 0;
   border-top: 1px solid var(--line);
 }
 
 .supporter-row h3 {
   margin: 0;
   color: var(--brand-blue);
-  font-size: 1.25rem;
+  font-size: 1rem;
 }
 
 .supporter-names {
@@ -149,19 +120,6 @@
   padding: 0;
   list-style: none;
   line-height: 1.55;
-}
-
-@media (max-width: 900px) {
-  .editorial-layout {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .supporter-row {
-    grid-template-columns: 160px 1fr;
-    gap: 24px;
-  }
-
 }
 
 @media (max-width: 640px) {
@@ -176,44 +134,13 @@
   .supporter-row,
   .supporter-names {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 12px;
   }
 
 }
 
 .institutional-page .section {
   padding-block: 48px;
-}
-
-.program-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
-}
-
-.program-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 30px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--white);
-}
-
-.program-card .eyebrow {
-  margin-bottom: 8px;
-  color: var(--brand-blue);
-}
-
-.program-card p:not(.eyebrow) {
-  color: var(--muted);
-  line-height: 1.65;
-}
-
-.program-card .text-link {
-  margin-top: auto;
 }
 
 .program-facts {
@@ -343,7 +270,7 @@
   padding-bottom: 72px;
 }
 
-.reading-content section + section {
+.reading-content > section + section {
   margin-top: 44px;
 }
 
@@ -405,11 +332,6 @@
   gap: 20px 28px;
 }
 
-.reading-content .responsibility-list > div {
-  padding: 0;
-  border: 0;
-}
-
 .reading-content .responsibility-list > div + div {
   margin-top: 20px;
 }
@@ -457,7 +379,7 @@
     font-size: 1.1rem;
   }
 
-  .reading-content section + section {
+  .reading-content > section + section {
     margin-top: 36px;
   }
 
@@ -467,15 +389,10 @@
 }
 
 @media (max-width: 640px) {
-  .program-list,
   .program-facts,
   .application-steps {
     grid-template-columns: 1fr;
     gap: 24px;
-  }
-
-  .program-card {
-    padding: 24px;
   }
 
   .institutional-page .section {

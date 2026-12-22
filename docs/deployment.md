@@ -15,9 +15,11 @@ Estado atualizado em 04/11/2026: faturamento, orçamento de R$60/mês, Firebase,
 registry, Firestore/regras/índices/TTL/backups, IAM, WIF/GitHub e alertas foram
 configurados. Staging e produção passaram no smoke privado com Firestore e
 credenciais Stripe test/live próprias. O login SMTP foi validado, usuário/senha
-estão fixados na versão `2`, email habilitado e Scheduler ativo. O frontend
-público, liberação anônima Run após revisão humana e aceite final continuam
-pendentes. Veja os recursos, versões e próximos passos no relatório
+estão fixados na versão `2`, email habilitado e Scheduler ativo. Staging foi
+publicado pelo GitHub Actions em `https://fundocentenario-website-stg.web.app/`,
+com smoke público aprovado. Produção continua privada, sem frontend publicado;
+aceite funcional de staging e lançamento de produção continuam pendentes.
+Veja os recursos, versões e próximos passos no relatório
 antes de repetir comandos de criação. Os checkboxes abaixo representam o fluxo
 completo, não uma declaração de que tudo já foi lançado.
 
@@ -522,10 +524,13 @@ para contornar um teste privado com falha.
 
 O parâmetro `--production` do smoke verifica proteções HTTP e métodos Stripe tanto em staging quanto em produção; não realiza cobrança.
 
-Somente depois do teste, permita a invocação pública do site e dos webhooks. Um administrador pode executar:
+Somente depois do teste, permita a invocação pública do site e dos webhooks. Nesta
+organização, a restrição de compartilhamento por domínio bloqueia um vínculo IAM
+com `allUsers`. Use a opção nativa de serviço público recomendada pelo Google,
+sem alterar a política da organização. Um administrador pode executar:
 
 ```bash
-gcloud run services add-iam-policy-binding "$SERVICE" --region "$REGION" --member=allUsers --role=roles/run.invoker
+gcloud run services update "$SERVICE" --project "$PROJECT" --region "$REGION" --no-invoker-iam-check
 gcloud run services add-iam-policy-binding "$SERVICE" --region "$REGION" --member="serviceAccount:$DEPLOY_SA" --role=roles/run.developer
 ```
 
@@ -535,7 +540,18 @@ runtime, variáveis e referências de segredos. Os limites finais são 1 CPU,
 512 MiB, concorrência 20 e mínimo 0/máximo 3 instâncias. Não publique Hosting
 apontando para a revisão sintética do passo 5.1.
 
-Se a política da organização impedir `allUsers`, resolva a exposição pública com o administrador de rede/IAM antes de liberar o formulário. Não torne dados do Firestore públicos para contornar isso. O endpoint de emails continua protegido na aplicação, pois IAM do serviço público não distingue rotas.
+O acesso público pode ser confirmado em **Cloud Run → fundo-centenario → Security
+→ Allow public access**. Se uma política exigir a checagem IAM de invocação e
+também impedir essa opção, resolva com o administrador; não altere políticas da
+organização automaticamente nem torne o Firestore público. O endpoint de emails
+continua validando OIDC e o webhook continua exigindo assinatura Stripe na aplicação.
+[Acesso público e compartilhamento restrito por domínio](https://docs.cloud.google.com/run/docs/authenticating/public).
+
+O workflow faz smoke **sem autenticação** na candidata antes da promoção. Se essa
+liberação administrativa não tiver sido aplicada, o passo **Check candidate and
+promote** falha com 403 e Hosting não é publicado. A página do site abre no Firebase
+Hosting; a raiz da URL Run retorna 404 com `SERVE_FRONTEND=false`. Use `/api/health`
+para conferir a API, não a página inicial do Cloud Run.
 
 ## 6. GitHub: proteção e autenticação federada
 

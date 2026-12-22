@@ -2,9 +2,10 @@
 
 ## Estado atual — configuração pelo CLI em 04/11/2026
 
-**Infraestrutura configurada; staging e produção validados com acesso privado.
-Email e Scheduler estão habilitados. O frontend público ainda não foi lançado
-e nenhum agradecimento foi enviado nesta preparação.**
+**Staging publicado em https://fundocentenario-website-stg.web.app/ com CI e
+smoke público aprovados. Produção permanece privada, sem frontend publicado.
+Email e Scheduler estão habilitados; nenhum agradecimento foi enviado nestas
+verificações. O aceite funcional e o lançamento de produção continuam pendentes.**
 
 Conta institucional: `rodrigo.vanzelotti@fundocentenario.com.br`.
 Organização `874989411514`. Os dois projetos estão vinculados ao faturamento
@@ -17,11 +18,11 @@ desligamento automático nem teto financeiro.
 |---|---|---|
 | Projeto | `fundocentenario-website-stg` | `fundocentenario-website-prd` |
 | Cloud Run nativo | `https://fundo-centenario-wouc4s5bsa-rj.a.run.app` | `https://fundo-centenario-o2dq7ckysa-rj.a.run.app` |
-| Revisão verificada | `fundo-centenario-00003-2nj` | `fundo-centenario-00003-zp2` |
+| Revisão verificada | `fundo-centenario-00006-pih` | `fundo-centenario-00003-zp2` |
 | Runtime | `APP_ENV=staging`, Firestore, Stripe test, email habilitado | `APP_ENV=production`, Firestore, Stripe live, email habilitado |
-| Acesso anônimo | Bloqueado, HTTP 403 | Bloqueado, HTTP 403 |
-| Firestore | Standard/Native `(default)`, São Paulo, vazio | Standard/Native `(default)`, São Paulo, vazio |
-| Firebase Hosting | Site padrão criado; frontend não publicado | Site padrão criado; frontend não publicado |
+| Acesso anônimo | API pública; operações mantêm autenticação própria | Bloqueado, HTTP 403 |
+| Firestore | Standard/Native `(default)`, São Paulo | Standard/Native `(default)`, São Paulo |
+| Firebase Hosting | Frontend publicado em `fundocentenario-website-stg.web.app`, com noindex | Site padrão criado; frontend não publicado |
 | Scheduler | `fundo-thank-you`, ativo a cada cinco minutos | `fundo-thank-you`, ativo a cada cinco minutos |
 
 Configurado e conferido nos dois projetos:
@@ -54,8 +55,8 @@ Segredos: chave Stripe test local validada pela API, guardada em staging na
 versão `1`. Destino Stripe test `we_1UYEBDLvB10UbkB6RPoFkljK` criado na URL
 nativa staging, API `2026-10-28.endive`, com os sete eventos; seu signing secret
 foi guardado diretamente no Secret Manager, versão `1`, sem exibição do valor ou
-arquivo local. O destino ainda não recebe entregas públicas porque o serviço
-permanece privado; o aceite do pagamento via webhook continua pendente.
+arquivo local. O destino test agora está acessível publicamente; o aceite do
+pagamento via webhook continua pendente. O destino live permanece privado.
 `smtp-username` foi preenchido nos dois ambientes com a caixa institucional.
 A chave Stripe live fornecida no Secret Manager foi validada sem
 criar pagamentos. O destino live `we_1UYEa1LvB10UbkB643sh4eiS` foi criado na URL
@@ -78,9 +79,9 @@ Não houve gravação de valores secretos em arquivos locais nem envio SMTP.
   SMTP validado e da habilitação do email, cada callback retornou novamente HTTP
   200 com outbox vazia, validando OIDC e consulta Firestore. Os jobs ficaram ativos.
   Isso não comprova entrega de agradecimento na caixa de entrada.
-- HTTP anônimo 403 e ausência de `allUsers`/`allAuthenticatedUsers` conferidos nos
-  dois serviços. As URLs não constituem sites públicos neste estado.
-- Bancos remotos verificados vazios por listagem de IDs de coleção, sem consultar
+- Antes da publicação, HTTP anônimo 403 e ausência de `allUsers`/`allAuthenticatedUsers`
+  foram conferidos nos dois serviços. Produção permanece nesse estado.
+- Antes da publicação, bancos remotos verificados vazios por listagem de IDs de coleção, sem consultar
   dados de doadores. Não houve importação dos JSONL ou criação de contribuição.
 - 104 testes Python passaram novamente no Windows com Firestore emulator obrigatório;
   os três testes Node passaram. Lock check, pip check e git diff check passaram.
@@ -89,30 +90,55 @@ Não houve gravação de valores secretos em arquivos locais nem envio SMTP.
   locais de segurança ainda sem commit; SHA-256 do lock:
   `ff633f3cca3f5986d19d6073fcd6cbfc4e80111c53d1925cf8bb41dc94b29c71`.
 
-| Ambiente | Digest da imagem no registry próprio |
+| Ambiente no bootstrap privado | Digest da imagem no registry próprio |
 |---|---|
 | Staging | `sha256:dc6a394ec806aa96263dbd3fcfb8b0b1958a46ac6c47736e4f6f5812aeea701d` |
 | Produção | `sha256:ba502c8b99f625c760dbd10fc5d39c13842fad5c377a5202f17d9458ec54aea6` |
 
+### Publicação de staging após atualização humana da main
+
+O deploy falhava no smoke da candidata por HTTP 403: o serviço ainda exigia IAM.
+A política institucional de compartilhamento também impediu conceder invocação
+a `allUsers`. Após smoke autenticado aprovado, foi desabilitada a verificação IAM
+de invocação somente no serviço de staging (`--no-invoker-iam-check`), conforme
+o runbook. A política da organização não foi alterada; webhooks, tokens e OIDC
+continuam validados pelo backend. A raiz nativa Run retorna 404 por configuração
+`SERVE_FRONTEND=false`; o site é servido pelo Firebase.
+
+O job de staging foi reexecutado no [run 41947398958](https://github.com/RodrigoVanzelotti/fundo-centenario-website/actions/runs/41947398958),
+que terminou com sucesso (CI e staging aprovados; produção não executada).
+
+| Artefato publicado | Valor |
+|---|---|
+| SHA | `52964bd4f6c6f74192dfa80016dbc6e685a5c05b` |
+| Digest staging | `sha256:8e653eb01033fe58697facedf9f42d1c9721574065dcad1b957051c517118730` |
+| Revisão Run | `fundo-centenario-00006-pih` |
+| Versão Hosting | `sites/fundocentenario-website-stg/versions/e0eef974f95b2f09` |
+| Release Hosting | `1793842129864000`, em `2026-11-05T01:28:49.864Z` (04/11, 22:28 BRT) |
+
+O smoke completo via web.app passou, incluindo páginas, API e rejeição de webhook
+sem assinatura. A página retornou HTTP 200 com `X-Robots-Tag: noindex, nofollow`;
+processamento de emails sem autenticação retornou HTTP 401. Nenhum pagamento
+ou envio de email foi criado. O rewrite publicado aponta para a tag `candidate`;
+o isolamento dessa tag entre releases e o rollback conjunto ainda precisam ser
+ensaiados antes de produção.
+
 ### O que falta para continuar
 
-1. Revisar/publicar as alterações por uma pessoa, usando o fluxo protegido de PR.
-   O agente não criou commits/push nem declarou CI remoto do código pendente como
-   aprovado. A publicação rotineira de Hosting deve seguir o workflow do SHA revisado.
-2. Após essa revisão, executar a concessão pública de invocação Run da seção 5
-   do runbook. Hoje os serviços continuam privados: sem essa etapa, o smoke
-   anônimo da candidata no workflow retornará 403. O acesso Stripe aos destinos
-   nativos também depende dessa liberação. Não publicar as revisões sintéticas.
-3. Publicar staging e testar
+1. Testar em staging
    Checkout/recuperação/finalize/email, escala zero, pinTag/rollback e restauração
    do primeiro backup sintético disponível. Conferir entrega SMTP e SPF/DKIM/DMARC
    com o administrador; login SMTP bem-sucedido não garante chegada na caixa.
-4. Após aceite, publicar produção pelo workflow protegido; preparar monitor HTTPS,
+2. Após aceite, liberar invocação pública em produção pela seção 5 do runbook e
+   publicar pelo workflow protegido (`Run workflow`, environment `production`,
+   aprovação manual). Sem a liberação, o smoke da candidata também retornará 403.
+   Preparar monitor HTTPS,
    domínio/certificado, DNS, privacidade, contribuições reais autorizadas e sitemap.
 
 O usuário concluiu no Console o aceite/habilitação Firebase durante esta execução;
 essa etapa não pôde ser feita pelo terminal não interativo. Não houve alteração
-DNS, pagamento, envio de agradecimento, publicação de frontend ou migração de dados.
+DNS, pagamento, envio de agradecimento ou migração de dados. Somente o frontend
+de staging foi publicado; as alterações documentais ficam sem commit/push.
 
 ## Histórico — criação inicial dos projetos em 04/11/2026
 

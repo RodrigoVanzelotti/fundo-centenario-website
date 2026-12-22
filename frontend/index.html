@@ -16,17 +16,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/site.css" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=79b6829e4c12" />
   <script defer src="assets/js/site.js"></script>
 </head>
-<body>
+<body id="inicio">
+  <!-- shared:header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="Fundo Centenário, início">
-        <span class="official-logo-stack">
-          <img class="official-logo official-logo-white" src="assets/img/logo-horizontal-branco.png" alt="Fundo Centenário" />
-          <img class="official-logo official-logo-blue" src="assets/img/logo-horizontal-azul.png" alt="" aria-hidden="true" />
-        </span>
+      <a class="brand" href="/" aria-label="Fundo Centenário, início">
+        <img class="official-logo" src="/assets/img/logo-horizontal-azul.png" width="1171" height="186" alt="" />
       </a>
 
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
@@ -35,17 +33,16 @@
 
       <nav class="nav" id="mainNav" aria-label="Navegação principal">
         <a href="/projetos/">Projetos</a>
-        <a href="/#impacto">Impacto</a>
-        <a href="/#como-funciona">Como funciona</a>
         <a href="/quem-somos/">Quem somos</a>
         <a href="/quem-apoia/">Quem apoia</a>
         <a class="button button-primary" href="/como-apoiar/">Apoiar o Fundo</a>
       </nav>
     </div>
   </header>
+  <!-- /shared:header -->
 
   <main>
-    <section class="hero" id="inicio">
+    <section class="hero">
       <div class="container hero-inner">
         <p class="eyebrow">Fundo patrimonial da Escola de Engenharia da UFRGS</p>
         <h1>O futuro da Engenharia se constrói com oportunidade.</h1>
@@ -160,10 +157,9 @@
         <div class="impact-copy reveal">
           <p class="eyebrow">Impacto</p>
           <h2>Resultados que tornam o apoio concreto.</h2>
-          <p class="section-copy">Para quem doa ou se torna parceiro, a jornada começa pelo resultado: pessoas apoiadas, projetos viabilizados e um patrimônio que cresce para sustentar impacto por gerações.</p>
         </div>
         <div class="metrics">
-          <article class="metric reveal"><span class="metric-label">Patrimônio</span><strong class="count-up" data-count="3.33" data-prefix="R$ " data-suffix="M" data-decimals="2">R$ 0,00M</strong><p>Base patrimonial acumulada para sustentar a lógica de perpetuidade do Fundo.</p></article>
+          <article class="metric reveal"><span class="metric-label">Patrimônio</span><strong class="count-up" data-count="3.33" data-prefix="R$ " data-suffix="M" data-decimals="2">R$ 0,00M</strong></article>
           <article class="metric reveal"><span class="metric-label">Comunidade</span><strong class="count-up" data-count="479" data-decimals="0">0</strong><p>doadores já conectados à construção do Fundo Centenário.</p></article>
           <article class="metric reveal"><span class="metric-label">Permanência</span><strong class="count-up" data-count="57" data-decimals="0">0</strong><p>bolsistas apoiados pelo Programa de Bolsas de Permanência.</p></article>
           <article class="metric reveal"><span class="metric-label">Projetos</span><strong class="count-up" data-count="31" data-decimals="0">0</strong><p>iniciativas apoiadas em diferentes frentes da Escola de Engenharia.</p></article>
@@ -243,21 +239,35 @@
     </section>
   </main>
 
+  <!-- shared:footer -->
   <footer class="footer" id="contato">
     <div class="container footer-inner">
       <div class="footer-brand">
         <a class="brand" href="/" aria-label="Fundo Centenário, início">
-          <span class="official-logo-stack">
-            <img class="official-logo official-logo-white" src="/assets/img/logo-horizontal-branco.png" alt="Fundo Centenário" />
-            <img class="official-logo official-logo-blue" src="/assets/img/logo-horizontal-azul.png" alt="" aria-hidden="true" />
-          </span>
+          <img class="official-logo" src="/assets/img/logo-horizontal-branco.png" alt="" />
         </a>
         <p class="footer-note">Fundo patrimonial criado para fortalecer a Escola de Engenharia da UFRGS no longo prazo.</p>
       </div>
-      <div class="footer-column"><strong>Navegação</strong><a href="/projetos/">Oportunidades</a><a href="/#impacto">Impacto</a><a href="/quem-somos/#relatorios">Transparência</a><a href="/quem-somos/">Quem somos</a><a href="/quem-apoia/">Quem apoia</a></div>
-      <div class="footer-column"><strong>Participar</strong><a href="/como-apoiar/">Como apoiar</a><a href="/edital-de-projetos/">Edital de Projetos</a><a href="/programa-bolsa-de-permanencia/">Bolsas</a></div>
+      <div class="footer-column">
+        <strong>Navegação</strong>
+        <a href="/projetos/">Oportunidades</a>
+        <a href="/#impacto">Impacto</a>
+        <a href="/quem-somos/#relatorios">Transparência</a>
+        <a href="/quem-somos/">Quem somos</a>
+        <a href="/quem-apoia/">Quem apoia</a>
+      </div>
+      <div class="footer-column">
+        <strong>Participar</strong>
+        <a href="/como-apoiar/">Como apoiar</a>
+        <a href="/edital-de-projetos/">Edital de Projetos</a>
+        <a href="/programa-bolsa-de-permanencia/">Bolsas</a>
+      </div>
     </div>
-    <div class="container footer-bottom"><span>© Fundo Centenário · Associação Fundo Patrimonial Escola de Engenharia</span><a href="#inicio">Voltar ao topo ↑</a></div>
+    <div class="container footer-bottom">
+      <span>© Fundo Centenário · Associação Fundo Patrimonial Escola de Engenharia</span>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
   </footer>
+  <!-- /shared:footer -->
 </body>
 </html>

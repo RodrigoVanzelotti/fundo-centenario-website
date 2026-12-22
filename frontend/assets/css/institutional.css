@@ -318,6 +318,10 @@
   line-height: 1.35;
 }
 
+.about-content h2 {
+  font-size: 1.5rem;
+}
+
 .reading-content p,
 .reading-steps {
   margin-bottom: 16px;
@@ -366,6 +370,35 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 20px 28px;
+}
+
+.reading-figure {
+  margin: 24px 0;
+}
+
+.reading-figure img {
+  height: auto;
+  margin-inline: auto;
+}
+
+.reading-figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+:is(#como-funciona, #governanca) h3 {
+  margin: 24px 0 8px;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.governance-seats {
+  margin: 0;
+  padding-left: 22px;
+  color: #43596a;
+  line-height: 1.75;
 }
 
 .reading-content .responsibility-list > div + div {

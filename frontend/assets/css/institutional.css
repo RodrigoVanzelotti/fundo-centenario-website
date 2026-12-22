@@ -434,7 +434,25 @@
   font-size: 0.9rem;
 }
 
+.reading-content .support-box {
+  margin-top: 52px;
+  padding: 42px;
+}
+
+.reading-content .support-box h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+.reading-content .support-box p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
 @media (max-width: 640px) {
+  .reading-content .support-box {
+    padding: 24px;
+  }
+
   .reading-page .page-intro {
     padding-block: 108px 36px;
   }

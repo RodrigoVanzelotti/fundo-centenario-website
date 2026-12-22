@@ -912,10 +912,13 @@ h3 {
 
 .support-box {
   padding: 58px;
-  border-top: 5px solid var(--brand-sky);
   border-radius: var(--radius-lg);
   color: var(--white);
   background: var(--brand-blue);
+}
+
+.support-cta .support-box {
+  border-top: 5px solid var(--brand-sky);
 }
 
 .support-box h2 {

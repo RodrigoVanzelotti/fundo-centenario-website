@@ -18,6 +18,13 @@
     });
   }
 
+  for (const card of document.querySelectorAll("[data-support-card]")) {
+    card.insertAdjacentHTML("afterbegin", `
+      <h2>Ajude a criar oportunidades que continuam por gerações</h2>
+      <p>Contribua uma vez ou apoie o Fundo todos os meses com uma doação recorrente.</p>
+    `);
+  }
+
   const revealElements = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(

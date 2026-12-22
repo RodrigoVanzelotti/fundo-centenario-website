@@ -122,7 +122,43 @@
   line-height: 1.55;
 }
 
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 16px 0 0;
+}
+
+.partner-grid a {
+  display: block;
+  width: min(100%, 156px);
+  margin-bottom: 8px;
+}
+
+.partner-grid img {
+  width: 100%;
+  height: 112px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.partner-grid dt {
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+.partner-grid dd {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
 @media (max-width: 640px) {
+  .partner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .page-intro {
     padding: 108px 0 40px;
   }

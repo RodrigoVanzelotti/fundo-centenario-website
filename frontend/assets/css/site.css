@@ -1757,8 +1757,7 @@ h3 {
   accent-color: var(--brand-blue);
 }
 
-.program-option span,
-.payment-method-option span {
+.program-option span {
   display: grid;
   gap: 5px;
 }
@@ -1769,8 +1768,7 @@ h3 {
   font-size: 0.94rem;
 }
 
-.program-option small,
-.payment-method-option small {
+.program-option small {
   color: var(--muted);
   font-size: 0.8rem;
   line-height: 1.45;
@@ -1789,13 +1787,21 @@ h3 {
 
 .payment-method-options {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   gap: 9px;
   margin-top: 10px;
 }
 
 .payment-method-option {
-  min-height: 70px;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 14px;
+}
+
+.payment-method-option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
 }
 
 .privacy-check {
@@ -2000,8 +2006,7 @@ h3 {
 }
 
 @media (max-width: 980px) {
-  .personal-fields,
-  .payment-method-options {
+  .personal-fields {
     grid-template-columns: 1fr;
   }
 
@@ -2038,8 +2043,7 @@ h3 {
     font-size: 0.61rem;
   }
 
-  .program-option,
-  .payment-method-option {
+  .program-option {
     min-height: 0;
   }
 

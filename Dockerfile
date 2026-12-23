@@ -1,4 +1,4 @@
-FROM python:3.12-slim@sha256:02108f5d322dd89f1c9e552442c25acb0543dfdbc455693a5599624f20d9155d
+FROM python:3.12-slim-trixie@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -8,11 +8,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     DATA_DIR=/var/lib/fundo-centenario
 
 WORKDIR /app
-
-# Temporary Debian security pin; remove once the pinned base includes deb13u3 or newer.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends libpcre2-8-0=10.46-1~deb13u3 \
-    && rm -rf /var/lib/apt/lists/*
 
 COPY backend/requirements.txt backend/requirements.txt
 COPY backend/requirements.lock backend/requirements.lock

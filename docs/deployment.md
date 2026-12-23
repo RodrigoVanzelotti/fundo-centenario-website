@@ -970,7 +970,7 @@ Registre SHA, digest, revisão Run e versão Hosting de cada publicação. Mante
 Runtime Linux/Python 3.12 usa `backend/requirements.lock`, com versões e hashes. Após alterar `backend/requirements.txt`, gere o lock novamente em Linux e revise o diff; Dependabot não dispensa essa revisão:
 
 ```bash
-docker run --rm -v "$PWD:/workspace:ro" -w /workspace python:3.12-slim@sha256:02108f5d322dd89f1c9e552442c25acb0543dfdbc455693a5599624f20d9155d python tools/lock_requirements.py > backend/requirements.lock
+docker run --rm -v "$PWD:/workspace:ro" -w /workspace python:3.12-slim-trixie@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 python tools/lock_requirements.py > backend/requirements.lock
 python tools/lock_requirements.py --check
 ```
 

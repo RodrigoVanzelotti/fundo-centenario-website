@@ -7,7 +7,7 @@ const js = fs.readFileSync('frontend/assets/js/donation.js', 'utf8');
 for (const label of [
   'Nome completo',
   'E-mail',
-  'CPF',
+  'CPF/CNPJ',
   'Edital de projetos',
   'Programa de Bolsas de Permanência',
   'Programa de Desenvolvimento e Inserção Profissional',

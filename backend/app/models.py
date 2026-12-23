@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, EmailStr, Field, StringConstraints, field_validator
 
-from .security import normalize_cpf, validate_cpf
+from .security import normalize_tax_id, validate_tax_id
 
 
 class DonationProgram(str, Enum):
@@ -81,10 +81,10 @@ class DonorQuestionnaire(BaseModel):
 
     @field_validator("cpf")
     @classmethod
-    def clean_cpf(cls, value: str) -> str:
-        normalized = normalize_cpf(value)
-        if not validate_cpf(normalized):
-            raise ValueError("CPF inválido.")
+    def clean_tax_id(cls, value: str) -> str:
+        normalized = normalize_tax_id(value)
+        if not validate_tax_id(normalized):
+            raise ValueError("CPF ou CNPJ inválido.")
         return normalized
 
 

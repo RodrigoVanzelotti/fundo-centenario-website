@@ -67,20 +67,28 @@
     sessionStorage.removeItem(storageKey);
   }
 
-  function normalizeCpf(value) {
-    return String(value || "").replace(/\D/g, "");
+  function normalizeTaxId(value) {
+    return value.trim().replace(/[./-]/g, "").replace(/[a-z]/g, (letter) => letter.toUpperCase());
   }
 
-  function formatCpf(value) {
-    const digits = normalizeCpf(value).slice(0, 11);
-    return digits
-      .replace(/^(\d{3})(\d)/, "$1.$2")
-      .replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3")
-      .replace(/\.(\d{3})(\d)/, ".$1-$2");
+  function taxIdCharacters(value) {
+    return normalizeTaxId(value).replace(/[^A-Z0-9]/g, "").slice(0, 14);
   }
 
-  function validCpf(value) {
-    const cpf = normalizeCpf(value);
+  function formatTaxId(value) {
+    const characters = taxIdCharacters(value);
+    if (characters.length <= 11) {
+      return characters
+        .replace(/^(.{3})(?=.)/, "$1.")
+        .replace(/^(.{3}\..{3})(?=.)/, "$1.")
+        .replace(/^(.{3}\..{3}\..{3})(?=.)/, "$1-");
+    }
+    return characters
+      .replace(/^(.{2})(.{3})(.{3})(.{4})/, "$1.$2.$3/$4")
+      .replace(/(\/.{4})(?=.)/, "$1-");
+  }
+
+  function validCpf(cpf) {
     if (!/^\d{11}$/.test(cpf) || /^(\d)\1{10}$/.test(cpf)) return false;
     const calc = (base, factor) => {
       let total = 0;
@@ -91,6 +99,23 @@
     const first = calc(cpf.slice(0, 9), 10);
     const second = calc(cpf.slice(0, 9) + first, 11);
     return cpf.endsWith(`${first}${second}`);
+  }
+
+  function validTaxId(value) {
+    const taxId = normalizeTaxId(value);
+    if (taxId.length === 11) return validCpf(taxId);
+    if (!/^[A-Z0-9]{12}\d{2}$/.test(taxId) || /^(\d)\1{13}$/.test(taxId)) return false;
+    const digit = (base) => {
+      let total = 0;
+      for (let i = 0; i < base.length; i++) {
+        total += (base.charCodeAt(i) - 48) * (2 + (base.length - 1 - i) % 8);
+      }
+      const remainder = total % 11;
+      return remainder < 2 ? 0 : 11 - remainder;
+    };
+    const base = taxId.slice(0, 12);
+    const first = digit(base);
+    return taxId.endsWith(`${first}${digit(base + first)}`);
   }
 
   function chooseAmount(value) {
@@ -120,7 +145,7 @@
     return {
       name: $("#donorName").value.trim(),
       email: $("#donorEmail").value.trim(),
-      cpf: normalizeCpf($("#donorCpf").value),
+      cpf: normalizeTaxId($("#donorCpf").value),
       engineering_course: $("#donorCourse").value || null,
       graduation_year: Number($("#graduationYear").value) || null,
       graduation_institution: $("#graduationInstitution").value.trim() || null,
@@ -147,7 +172,7 @@
       const messages = {
         donorName: "Informe seu nome completo para continuar.",
         donorEmail: "Informe um e-mail válido para continuar.",
-        donorCpf: "Informe seu CPF para continuar.",
+        donorCpf: "Informe seu CPF ou CNPJ para continuar.",
         graduationYear: "Informe o ano de formação com quatro dígitos.",
         privacyAcknowledgement: "Confirme que você leu a informação sobre o uso dos seus dados.",
       };
@@ -157,9 +182,9 @@
       $("#donorName").focus();
       return "Informe seu nome completo para continuar.";
     }
-    if (!validCpf($("#donorCpf").value)) {
+    if (!validTaxId($("#donorCpf").value)) {
       $("#donorCpf").focus();
-      return "Informe um CPF válido.";
+      return "Informe um CPF ou CNPJ válido.";
     }
     const method = selectedMethod();
     if (!availableMethods.includes(method)) return "Escolha uma forma de pagamento.";
@@ -220,9 +245,7 @@
     const available = form.querySelector("input[name='method']:not(:disabled)");
     if (available && !form.querySelector("input[name='method']:checked:not(:disabled)")) available.checked = true;
     submitButton.disabled = creatingIntent || !available;
-    methodNote.textContent = monthly
-      ? "A cobrança será mensal no cartão de crédito."
-      : selectedMethod() === "boleto" ? "Boleto disponível de R$ 5,00 a R$ 49.999,99." : "";
+    methodNote.textContent = selectedMethod() === "boleto" ? "Boleto disponível de R$ 5,00 a R$ 49.999,99." : "";
     updateTotal();
   }
 
@@ -405,7 +428,7 @@
       $$("input[name='program']").forEach((radio) => { radio.checked = radio.value === program; });
       $("#donorName").value = donor.name;
       $("#donorEmail").value = donor.email;
-      $("#donorCpf").value = formatCpf(donor.cpf);
+      $("#donorCpf").value = formatTaxId(donor.cpf);
       $("#donorCourse").value = donor.engineering_course || "";
       $("#graduationYear").value = donor.graduation_year ?? "";
       $("#graduationInstitution").value = donor.graduation_institution ?? "";
@@ -483,7 +506,19 @@
   });
 
   $("#donorCpf")?.addEventListener("input", (event) => {
-    event.target.value = formatCpf(event.target.value);
+    const input = event.target;
+    const formatted = formatTaxId(input.value);
+    if (formatted === input.value) return;
+
+    let charactersBeforeCursor = taxIdCharacters(input.value.slice(0, input.selectionStart)).length;
+    let cursor = 0;
+    while (charactersBeforeCursor > 0 && cursor < formatted.length) {
+      if (/[A-Z0-9]/.test(formatted[cursor])) charactersBeforeCursor--;
+      cursor++;
+    }
+    if (event.inputType === "deleteContentForward" && /[./-]/.test(formatted.charAt(cursor))) cursor++;
+    input.value = formatted;
+    input.setSelectionRange(cursor, cursor);
   });
 
   amountButtons.forEach((button) => {

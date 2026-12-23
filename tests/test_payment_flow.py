@@ -15,11 +15,16 @@ from backend.app.services import PaymentService
 
 
 @pytest.mark.parametrize("method", ["pix", "card", "card_recurring", "boleto"])
-def test_stripe_checkout_confirms_and_persists_once(tmp_path, stripe_http, method):
+@pytest.mark.parametrize("tax_id, normalized", [
+    ("529.982.247-25", "52998224725"),
+    ("11.222.333/0001-81", "11222333000181"),
+    ("12.abc.345/01de-35", "12ABC34501DE35"),
+])
+def test_stripe_checkout_confirms_and_persists_once(tmp_path, stripe_http, method, tax_id, normalized):
     settings = Settings(data_dir=tmp_path, public_base_url="http://localhost:8000")
     service = PaymentService(settings, StripePaymentProvider(settings))
     payload = DonationIntentRequest(
-        donor={"name": "Synthetic Donor", "email": "donor@example.com", "cpf": "52998224725",
+        donor={"name": "Synthetic Donor", "email": "donor@example.com", "cpf": tax_id,
                "engineering_course": "Engenharia Civil", "graduation_year": 2020,
                "graduation_institution": "Instituição de Teste", "anonymous": True},
         program="desenvolvimento-insercao-profissional", method=method, amount_cents=10000,
@@ -32,6 +37,7 @@ def test_stripe_checkout_confirms_and_persists_once(tmp_path, stripe_http, metho
     assert not {"graduation_year", "graduation_institution"}.intersection(fields)
     assert "Instituição de Teste" not in str(fields)
     assert not any("anonymous" in key for key in fields)
+    assert normalized not in str(fields)
     metadata = {key[9:-1]: values[0] for key, values in fields.items() if key.startswith("metadata[")}
     if method == "card_recurring":
         kind = "invoice.payment_succeeded"
@@ -70,6 +76,7 @@ def test_stripe_checkout_confirms_and_persists_once(tmp_path, stripe_http, metho
     records = (tmp_path / "confirmed_donations.jsonl").read_text(encoding="utf-8").splitlines()
     assert len(records) == 1
     record = json.loads(records[0])
+    assert record["donor_cpf"] == normalized
     assert record["engineering_course"] == "Engenharia Civil"
     assert record["anonymous"] is True
     assert record["graduation_year"] == 2020

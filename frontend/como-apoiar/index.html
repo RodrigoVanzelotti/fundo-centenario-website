@@ -17,11 +17,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=d8436ab28e75" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=4fb40f777395" />
 
   <script defer src="../assets/js/site.js"></script>
   <script defer src="../assets/js/config.js"></script>
-  <script defer src="../assets/js/donation.js?v=a4beb00f347c"></script>
+  <script defer src="../assets/js/donation.js?v=eb8c46cec71e"></script>
 </head>
 <body id="inicio">
   <!-- shared:header -->
@@ -107,8 +107,8 @@
                     <input id="donorEmail" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="voce@exemplo.com" />
                   </label>
                   <label class="form-field">
-                    <span class="field-label">CPF</span>
-                    <input id="donorCpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" required placeholder="000.000.000-00" />
+                    <span class="field-label">CPF/CNPJ</span>
+                    <input id="donorCpf" name="cpf" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="18" required />
                   </label>
                   <label class="form-field course-field">
                     <span class="field-label">Curso de Engenharia (opcional)</span>
@@ -187,7 +187,7 @@
                 </fieldset>
                 <label class="privacy-check checkout-check" id="monthlyOption" hidden>
                   <input type="checkbox" name="frequency" id="monthlyFrequency" checked disabled />
-                  <span>Continuar doando mensalmente</span>
+                  <span>Continuar doando mensalmente (via cartão de crédito)</span>
                 </label>
                 <label class="privacy-check checkout-check">
                   <input type="checkbox" name="anonymous" id="anonymousDonation" />

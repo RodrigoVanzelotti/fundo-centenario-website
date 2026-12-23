@@ -22,6 +22,8 @@ Uma linha JSON por contribuição confirmada:
 }
 ```
 
+O campo histórico `donor_cpf` guarda o CPF ou CNPJ normalizado, sem pontuação. Letras de CNPJs alfanuméricos são gravadas em maiúsculas.
+
 ## payment_confirmations.jsonl
 
 Usado para idempotência e recuperação. Não contém o questionário:

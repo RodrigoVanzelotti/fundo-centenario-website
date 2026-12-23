@@ -52,7 +52,9 @@ stripe login
 stripe listen --latest --events checkout.session.completed,checkout.session.async_payment_succeeded,checkout.session.async_payment_failed,checkout.session.expired,invoice.payment_succeeded,invoice.payment_failed,customer.subscription.deleted --forward-to localhost:8000/api/webhooks/stripe
 ```
 
-Copie o segredo apresentado pela CLI para `STRIPE_WEBHOOK_SECRET` e reinicie o backend. `--latest` deve corresponder à versão fixada acima; após uma atualização da API, alinhe a versão da aplicação e do destino antes de testar. Abra `/como-apoiar/`, selecione cartão mensal e conclua um Checkout com dados de cartão de teste da documentação Stripe. Um `stripe trigger` genérico sem a metadata desta aplicação será ignorado; teste a assinatura criada pelo formulário para verificar o vínculo correto.
+Mantenha o `stripe listen` aberto enquanto testa no localhost. No `backend/.env`, configure `STRIPE_WEBHOOK_SECRET` com o segredo exibido pelo listener e `STRIPE_API_VERSION` com a versão que aparece na mensagem `Ready!`. Reinicie o backend após essas alterações. A opção `--latest` pode selecionar uma versão mais recente que a configurada no destino de staging ou produção.
+
+Abra `/como-apoiar/`, selecione cartão mensal e conclua um Checkout com dados de cartão de teste da documentação Stripe. Um `stripe trigger` genérico sem a metadata desta aplicação verifica a entrega HTTP. Para verificar a confirmação da doação, teste uma sessão criada pelo formulário.
 
 Os testes automatizados usam HTTP simulado e payloads assinados, sem cobrar cartões ou acessar a conta Stripe:
 

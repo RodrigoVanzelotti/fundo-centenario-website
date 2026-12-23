@@ -137,10 +137,37 @@ async function check(method, missingReturnSession = false, optionsFailure = fals
   await submit();
   assert.equal(intentRequests().length, 0);
   form.reportValidity = () => true;
+  const taxIdInput = node('#donorCpf');
+  taxIdInput.setSelectionRange = (start) => { taxIdInput.selectionStart = start; };
+  const enterTaxId = (value, cursor = value.length) => {
+    taxIdInput.value = value;
+    taxIdInput.selectionStart = cursor;
+    taxIdInput.listeners.input({ target: taxIdInput });
+  };
+  if (method === 'pix') {
+    enterTaxId('5299822');
+    assert.equal(taxIdInput.value, '529.982.2');
+    enterTaxId('11222333000');
+    assert.equal(taxIdInput.value, '112.223.330-00');
+    enterTaxId('112.223.330-001');
+    assert.equal(taxIdInput.value, '11.222.333/0001');
+    enterTaxId('11.222.333/000');
+    assert.equal(taxIdInput.value, '112.223.330-00');
+    enterTaxId('12abc34501de3599');
+    assert.equal(taxIdInput.value, '12.ABC.345/01DE-35');
+    enterTaxId('112.223.330-00', 3);
+    enterTaxId('1129.223.330-00', 4);
+    assert.equal(taxIdInput.value, '11.292.233/3000');
+    assert.equal(taxIdInput.selectionStart, 5);
+  }
   node('#donorCpf').value = '11111111111';
   await submit();
   assert.equal(intentRequests().length, 0);
-  node('#donorCpf').value = '52998224725';
+  node('#donorCpf').value = '12.ABC.345/01DE-36';
+  await submit();
+  assert.equal(intentRequests().length, 0);
+  const taxIds = { pix: '529.982.247-25', card: '11.222.333/0001-81', card_recurring: '12.abc.345/01de-35', boleto: '52998224725' };
+  enterTaxId(taxIds[method]);
   await submit();
   assert.equal(node('#paymentStage').hidden, true);
   assert.equal(node('#submit').disabled, false);
@@ -153,6 +180,7 @@ async function check(method, missingReturnSession = false, optionsFailure = fals
   const payload = JSON.parse(requests.findLast(r => r.url?.endsWith('/intents')).options.body);
   assert.equal(payload.amount_cents, 25000);
   assert.equal(payload.method, method);
+  assert.equal(payload.donor.cpf, taxIds[method].replace(/[./-]/g, '').toUpperCase());
   assert.equal(payload.donor.anonymous, method === 'card_recurring');
   assert.equal(payload.donor.engineering_course, 'Engenharia Civil');
   assert.equal(payload.donor.graduation_year, method === 'card_recurring' ? 2020 : null);

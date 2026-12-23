@@ -443,6 +443,7 @@ h3 {
 }
 
 .opportunity-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 365px;
@@ -450,13 +451,10 @@ h3 {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--white);
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
-.opportunity-card:hover {
-  border-color: rgba(84, 148, 210, 0.45);
-  box-shadow: 0 14px 34px rgba(7, 56, 95, 0.08);
-  transform: translateY(-4px);
+.opportunity-card.reveal {
+  transition: opacity 620ms ease, transform 620ms ease, scale 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .opportunity-card.large {
@@ -467,10 +465,28 @@ h3 {
   grid-column: span 4;
 }
 
+.opportunity-card.wide {
+  grid-column: span 8;
+}
+
 .opportunity-card.highlight {
   color: var(--white);
   border-color: transparent;
   background: var(--brand-blue);
+}
+
+@media (hover: hover) {
+  .opportunity-card:hover {
+    border-color: rgba(84, 148, 210, 0.45);
+    box-shadow: 0 14px 34px rgba(7, 56, 95, 0.08);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .opportunity-card:hover,
+  .support-box:hover {
+    scale: 1.03;
+  }
 }
 
 .card-meta {
@@ -527,6 +543,22 @@ h3 {
 
 .opportunity-card > :is(.text-link, .card-actions) {
   margin-top: auto;
+}
+
+.opportunity-card .text-link::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  content: "";
+}
+
+.opportunity-card .text-link:focus-visible {
+  outline: none;
+}
+
+.opportunity-card .text-link:focus-visible::after {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 3px;
 }
 
 .highlight p {
@@ -1329,10 +1361,14 @@ h3 {
 }
 
 /* Reveal */
+.reveal,
+.support-box {
+  transition: opacity 620ms ease, transform 620ms ease, scale 180ms ease;
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 620ms ease, transform 620ms ease;
 }
 
 .reveal.visible {

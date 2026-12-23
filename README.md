@@ -63,7 +63,7 @@ Antes do pagamento são coletados:
 
 - nome;
 - e-mail;
-- CPF;
+- CPF ou CNPJ (numérico ou alfanumérico, com máscara automática e validação dos dígitos verificadores);
 - preferência principal de destinação;
 - opt-in opcional para comunicações institucionais.
 

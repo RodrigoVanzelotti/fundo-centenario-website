@@ -1,15 +1,6 @@
 (() => {
-  const header = document.querySelector(".site-header");
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
-
-  const updateHeader = () => {
-    if (!header || header.classList.contains("header-light")) return;
-    header.classList.toggle("scrolled", window.scrollY > 18);
-  };
-
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
 
   if (menuToggle && mainNav) {
     menuToggle.addEventListener("click", () => {
@@ -25,6 +16,13 @@
         document.body.classList.remove("nav-open");
       });
     });
+  }
+
+  for (const card of document.querySelectorAll("[data-support-card]")) {
+    card.insertAdjacentHTML("afterbegin", `
+      <h2>Ajude a criar oportunidades que continuam por gerações</h2>
+      <p>Contribua uma vez ou apoie o Fundo todos os meses com uma doação recorrente.</p>
+    `);
   }
 
   const revealElements = document.querySelectorAll(".reveal");

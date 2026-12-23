@@ -15,19 +15,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css" />
-  <link rel="stylesheet" href="/assets/css/institutional.css?v=db720cdf0b45" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=02bdada2d9e5" />
+  <link rel="stylesheet" href="/assets/css/institutional.css?v=0a1548ce6259" />
   <script defer src="/assets/js/site.js"></script>
 </head>
-<body class="institutional-page reading-page">
+<body id="inicio" class="institutional-page reading-page">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header header-light" id="siteHeader">
+  <!-- shared:header -->
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="Fundo Centenário, início">
-        <span class="official-logo-stack">
-          <img class="official-logo official-logo-white" src="/assets/img/logo-horizontal-branco.png" alt="Fundo Centenário" />
-          <img class="official-logo official-logo-blue" src="/assets/img/logo-horizontal-azul.png" alt="" aria-hidden="true" />
-        </span>
+        <img class="official-logo" src="/assets/img/logo-horizontal-azul.png" width="1171" height="186" alt="" />
       </a>
 
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
@@ -36,52 +34,90 @@
 
       <nav class="nav" id="mainNav" aria-label="Navegação principal">
         <a href="/projetos/" aria-current="page">Projetos</a>
-        <a href="/#impacto">Impacto</a>
-        <a href="/#como-funciona">Como funciona</a>
         <a href="/quem-somos/">Quem somos</a>
         <a href="/quem-apoia/">Quem apoia</a>
         <a class="button button-primary" href="/como-apoiar/">Apoiar o Fundo</a>
       </nav>
     </div>
   </header>
+  <!-- /shared:header -->
   <main id="conteudo" tabindex="-1">
     <section class="page-intro"><div class="container">
       <nav class="breadcrumb" aria-label="Localização"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/projetos/">Projetos</a><span aria-hidden="true">/</span><span aria-current="page">Bolsas de Permanência</span></nav>
       <h1>Bolsas de Permanência</h1>
-      <p class="section-copy">Apoio para estudantes de baixa renda permanecerem na Escola de Engenharia da UFRGS.</p>
+      <p class="section-copy">Mesmo com o ensino gratuito, os custos da graduação podem dificultar a permanência de estudantes na Escola de Engenharia da UFRGS. O programa oferece apoio financeiro para que possam se dedicar aos estudos.</p>
     </div></section>
-    <div class="reading-content">
+    <div class="reading-content scholarship-content">
       <section id="elegibilidade" aria-labelledby="elegibilidade-titulo">
         <h2 id="elegibilidade-titulo">Quem pode participar</h2>
         <p>Estudantes da Escola de Engenharia da UFRGS em situação de vulnerabilidade financeira. Os critérios de elegibilidade e as condições da bolsa são definidos no edital de cada ciclo.</p>
-      </section>
-      <section id="sobre-programa" aria-labelledby="programa-titulo">
-        <h2 id="programa-titulo">Como funciona o apoio</h2>
-        <p>Empresas e doadores individuais viabilizam um auxílio financeiro mensal. O objetivo é dar aos estudantes mais condições de permanecer na universidade e se dedicar à formação.</p>
       </section>
       <section id="participacao" aria-labelledby="participacao-titulo">
         <h2 id="participacao-titulo">Como se candidatar</h2>
         <p>A seleção acontece por edital. Para saber sobre os próximos ciclos, os documentos necessários e os prazos, entre em contato com a equipe do Fundo.</p>
         <a class="button button-primary" href="mailto:fundocentenario@fundocentenario.com.br">Consultar a seleção <span aria-hidden="true">→</span></a>
       </section>
+      <section id="sobre-programa" aria-labelledby="programa-titulo">
+        <h2 id="programa-titulo">Como funciona o apoio</h2>
+        <p>Empresas e doadores individuais financiam bolsas de <strong>R$ 800 por mês</strong>, com possibilidade de renovação por <strong>até dois anos</strong>, conforme o edital de cada ciclo. A parcela da doação que sobra após o repasse das bolsas passa a compor o patrimônio do Fundo.</p>
+        <figure class="reading-figure">
+          <img src="/assets/img/bolsa_fc.png" alt="Pessoas e organizações patrocinam a bolsa. O Fundo seleciona o estudante e repassa o auxílio mensal, com possibilidade de renovação por até dois anos." width="1380" height="496" loading="lazy" />
+        </figure>
+      </section>
+      <section id="bolsistas" aria-labelledby="bolsistas-titulo">
+        <h2 id="bolsistas-titulo">Conheça os bolsistas</h2>
+        <p>Em agosto de 2019, o Fundo abriu uma seleção por edital e avaliou dezenas de estudantes de diferentes cursos de engenharia. O desempenho acadêmico e o envolvimento em atividades extracurriculares estiveram entre os principais critérios.</p>
+        <div class="scholarship-profiles">
+          <article class="scholarship-profile" aria-labelledby="luiz-guilherme">
+            <img src="/assets/img/IMG_5900_edited.jpg" alt="Retrato de Luiz Guilherme" width="2250" height="3000" loading="lazy" />
+            <div class="scholarship-profile-body">
+              <h3 id="luiz-guilherme">Luiz Guilherme</h3>
+              <p class="scholarship-course">Engenharia de Controle e Automação</p>
+              <p>Recebeu a <strong>Bolsa Dana</strong>, oferecida em parceria com a Dana Incorporated. Na época, cursava o terceiro semestre, estava entre os estudantes mais bem classificados do curso e sonhava desenvolver próteses médicas inovadoras.</p>
+            </div>
+          </article>
+          <article class="scholarship-profile" aria-labelledby="gabriela">
+            <img src="/assets/img/IMG_5896_edited.jpg" alt="Retrato de Gabriela" width="2250" height="3000" loading="lazy" />
+            <div class="scholarship-profile-body">
+              <h3 id="gabriela">Gabriela</h3>
+              <p class="scholarship-course">Engenharia Física</p>
+              <p>Ingressou na UFRGS em 2017 e recebeu a <strong>Bolsa Fundo Centenário</strong>, financiada por um doador anônimo. Na época, fazia iniciação científica no Laboratório de Implantação Iônica e participava de uma colaboração com países dos BRICS sobre nanoespumas semicondutoras.</p>
+            </div>
+          </article>
+        </div>
+      </section>
       <p class="reading-end"><a href="/projetos/">Todos os programas <span aria-hidden="true">→</span></a></p>
     </div>
   </main>
+  <!-- shared:footer -->
   <footer class="footer" id="contato">
     <div class="container footer-inner">
       <div class="footer-brand">
         <a class="brand" href="/" aria-label="Fundo Centenário, início">
-          <span class="official-logo-stack">
-            <img class="official-logo official-logo-white" src="/assets/img/logo-horizontal-branco.png" alt="Fundo Centenário" />
-            <img class="official-logo official-logo-blue" src="/assets/img/logo-horizontal-azul.png" alt="" aria-hidden="true" />
-          </span>
+          <img class="official-logo" src="/assets/img/logo-horizontal-branco.png" alt="" />
         </a>
         <p class="footer-note">Fundo patrimonial criado para fortalecer a Escola de Engenharia da UFRGS no longo prazo.</p>
       </div>
-      <div class="footer-column"><strong>Navegação</strong><a href="/projetos/">Oportunidades</a><a href="/#impacto">Impacto</a><a href="/quem-somos/#relatorios">Transparência</a><a href="/quem-somos/">Quem somos</a><a href="/quem-apoia/">Quem apoia</a></div>
-      <div class="footer-column"><strong>Participar</strong><a href="/como-apoiar/">Como apoiar</a><a href="/edital-de-projetos/">Edital de Projetos</a><a href="/programa-bolsa-de-permanencia/">Bolsas</a></div>
+      <div class="footer-column">
+        <strong>Navegação</strong>
+        <a href="/projetos/">Oportunidades</a>
+        <a href="/#impacto">Impacto</a>
+        <a href="/quem-somos/#relatorios">Transparência</a>
+        <a href="/quem-somos/">Quem somos</a>
+        <a href="/quem-apoia/">Quem apoia</a>
+      </div>
+      <div class="footer-column">
+        <strong>Participar</strong>
+        <a href="/como-apoiar/">Como apoiar</a>
+        <a href="/edital-de-projetos/">Edital de Projetos</a>
+        <a href="/programa-bolsa-de-permanencia/">Bolsas</a>
+      </div>
     </div>
-    <div class="container footer-bottom"><span>© Fundo Centenário · Associação Fundo Patrimonial Escola de Engenharia</span><a href="#conteudo">Voltar ao topo ↑</a></div>
+    <div class="container footer-bottom">
+      <span>© Fundo Centenário · Associação Fundo Patrimonial Escola de Engenharia</span>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
   </footer>
+  <!-- /shared:footer -->
 </body>
 </html>

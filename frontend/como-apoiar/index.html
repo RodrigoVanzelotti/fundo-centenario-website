@@ -17,38 +17,37 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/site.css" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=02bdada2d9e5" />
 
   <script defer src="../assets/js/site.js"></script>
   <script defer src="../assets/js/config.js"></script>
-  <script defer src="../assets/js/donation.js"></script>
+  <script defer src="../assets/js/donation.js?v=5feb1be31c88"></script>
 </head>
-<body>
-  <header class="site-header header-light" id="siteHeader">
+<body id="inicio">
+  <!-- shared:header -->
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a class="brand" href="../" aria-label="Fundo Centenário, página inicial">
-        <span class="official-logo-stack">
-          <img class="official-logo official-logo-white" src="../assets/img/logo-horizontal-branco.png" alt="Fundo Centenário" />
-          <img class="official-logo official-logo-blue" src="../assets/img/logo-horizontal-azul.png" alt="" aria-hidden="true" />
-        </span>
+      <a class="brand" href="/" aria-label="Fundo Centenário, início">
+        <img class="official-logo" src="/assets/img/logo-horizontal-azul.png" width="1171" height="186" alt="" />
       </a>
 
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span>
+      </button>
+
       <nav class="nav" id="mainNav" aria-label="Navegação principal">
         <a href="/projetos/">Projetos</a>
-        <a href="/#impacto">Impacto</a>
-        <a href="/#como-funciona">Como funciona</a>
         <a href="/quem-somos/">Quem somos</a>
         <a href="/quem-apoia/">Quem apoia</a>
-        <a class="button button-primary" href="#contribuir">Contribuir</a>
+        <a class="button button-primary" href="/como-apoiar/" aria-current="page">Apoiar o Fundo</a>
       </nav>
     </div>
   </header>
+  <!-- /shared:header -->
 
   <main>
     <section class="donation-hero">
       <div class="container">
-        <p class="eyebrow">Como apoiar</p>
         <h1>Escolha como você quer fortalecer a Escola de Engenharia.</h1>
         <p class="section-copy">
           Escolha o valor e a forma de contribuição. Depois, indique o programa e preencha seus dados para seguir ao pagamento. Os dados do questionário só são gravados após a confirmação do pagamento.
@@ -59,18 +58,17 @@
     <section class="donation-main" id="contribuir">
       <div class="container donation-layout">
         <article class="donation-panel donation-flow-panel">
-          <div class="donation-progress" aria-label="Etapas da contribuição">
-            <div class="donation-progress-item active" data-progress="contribution" aria-current="step"><span>01</span><strong>Contribuição</strong></div>
-            <div class="donation-progress-item" data-progress="details"><span>02</span><strong>Seus dados</strong></div>
-            <div class="donation-progress-item" data-progress="payment"><span>03</span><strong>Pagamento</strong></div>
-          </div>
+          <nav class="donation-progress" aria-label="Etapas da contribuição">
+            <button type="button" class="donation-progress-item active current" data-progress="contribution" aria-controls="contributionStep" aria-current="step" disabled><strong>Contribuição</strong></button>
+            <button type="button" class="donation-progress-item" data-progress="details" aria-controls="donorStep" disabled><strong>Seus dados</strong></button>
+            <button type="button" class="donation-progress-item" data-progress="payment" aria-controls="paymentStage" disabled><strong>Pagamento</strong></button>
+          </nav>
 
           <section class="donation-stage" id="detailsStage">
             <form id="donationQuestionnaire" novalidate>
-              <div id="contributionStep">
+              <fieldset id="contributionStep" aria-labelledby="contributionStepTitle">
                 <div class="donation-stage-heading">
-                  <p class="eyebrow">Etapa 1 de 3</p>
-                  <h2 tabindex="-1">Como você gostaria de contribuir?</h2>
+                  <h2 id="contributionStepTitle" tabindex="-1">Como você gostaria de contribuir?</h2>
                   <p>Escolha o valor e a forma de contribuição para começar.</p>
                 </div>
                 <div class="donation-choice-grid">
@@ -93,31 +91,29 @@
                     <div class="payment-method-options">
                       <label class="payment-method-option selected">
                         <input type="radio" name="method" value="pix" checked />
-                        <span><strong>Pix pontual</strong><small>QR Code e confirmação automática.</small></span>
+                        <strong>Pix pontual</strong>
                       </label>
                       <label class="payment-method-option">
                         <input type="radio" name="method" value="card" />
-                        <span><strong>Cartão de crédito</strong><small>Checkout hospedado</small></span>
+                        <strong>Cartão de crédito</strong>
                       </label>
                       <label class="payment-method-option" hidden>
                         <input type="radio" name="method" value="card_recurring" disabled />
-                        <span><strong>Contribuição mensal no cartão</strong><small>O valor escolhido será cobrado todo mês. Autorize no checkout seguro.</small></span>
+                        <strong>Contribuição mensal no cartão</strong>
                       </label>
                     </div>
                   </fieldset>
                 </div>
 
-              </div>
+              </fieldset>
 
-              <fieldset class="donation-details-step" id="donorStep" hidden disabled>
-                <legend class="field-label">Etapa 2 de 3 · Destinação e dados</legend>
+              <fieldset class="donation-details-step" id="donorStep" hidden disabled aria-labelledby="donorStepTitle">
                 <div class="donation-stage-heading">
-                  <h2 tabindex="-1">Para onde vai o seu apoio?</h2>
+                  <h2 id="donorStepTitle" tabindex="-1">Para onde vai o seu apoio?</h2>
                   <p id="contributionSummary"></p>
                 </div>
                 <fieldset class="program-fieldset">
                   <legend>Para qual programa você gostaria de destinar principalmente sua contribuição?</legend>
-                  <p class="field-help">A escolha indica sua preferência principal e ajuda o Fundo a entender o interesse dos doadores.</p>
                   <div class="program-options">
                     <label class="program-option">
                       <input type="radio" name="program" value="edital-projetos" checked />
@@ -142,7 +138,6 @@
                   </div>
                 </fieldset>
 
-                <p class="field-help">Preencha seus dados para identificar a contribuição.</p>
                 <div class="personal-fields">
                   <label class="form-field">
                     <span class="field-label">Nome completo</span>
@@ -170,7 +165,10 @@
 
               </fieldset>
 
-              <p class="status-message error" id="formStatus" aria-live="polite" hidden></p>
+              <div class="status-message error donation-form-error">
+                <p id="formStatus" role="alert" hidden></p>
+                <button id="dismissFormError" type="button" aria-label="Fechar mensagem de erro">×</button>
+              </div>
               <div class="donation-form-actions">
                 <button class="button button-outline-dark" id="backToContribution" type="button" hidden>Voltar</button>
                 <button class="button button-primary full contribution-submit" type="submit">Continuar</button>
@@ -224,20 +222,35 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <!-- shared:footer -->
+  <footer class="footer" id="contato">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="../">
-          <span class="official-logo-stack">
-            <img class="official-logo official-logo-white" src="../assets/img/logo-horizontal-branco.png" alt="Fundo Centenário" />
-            <img class="official-logo official-logo-blue" src="../assets/img/logo-horizontal-azul.png" alt="" aria-hidden="true" />
-          </span>
+        <a class="brand" href="/" aria-label="Fundo Centenário, início">
+          <img class="official-logo" src="/assets/img/logo-horizontal-branco.png" alt="" />
         </a>
-        <p class="footer-note">Uma construção permanente da comunidade da Escola de Engenharia da UFRGS.</p>
+        <p class="footer-note">Fundo patrimonial criado para fortalecer a Escola de Engenharia da UFRGS no longo prazo.</p>
       </div>
-      <div class="footer-column"><strong>Navegação</strong><a href="../#oportunidades">Oportunidades</a><a href="../#impacto">Impacto</a><a href="../#transparencia">Transparência</a></div>
-      <div class="footer-column"><strong>Participar</strong><a href="#contribuir">Contribuir</a><a href="../#sobre">Sobre o Fundo</a></div>
+      <div class="footer-column">
+        <strong>Navegação</strong>
+        <a href="/projetos/">Oportunidades</a>
+        <a href="/#impacto">Impacto</a>
+        <a href="/quem-somos/#relatorios">Transparência</a>
+        <a href="/quem-somos/">Quem somos</a>
+        <a href="/quem-apoia/">Quem apoia</a>
+      </div>
+      <div class="footer-column">
+        <strong>Participar</strong>
+        <a href="/como-apoiar/">Como apoiar</a>
+        <a href="/edital-de-projetos/">Edital de Projetos</a>
+        <a href="/programa-bolsa-de-permanencia/">Bolsas</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© Fundo Centenário · Associação Fundo Patrimonial Escola de Engenharia</span>
+      <a href="#inicio">Voltar ao topo ↑</a>
     </div>
   </footer>
+  <!-- /shared:footer -->
 </body>
 </html>

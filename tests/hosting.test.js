@@ -3,12 +3,26 @@ const assert = require('node:assert/strict');
 
 (async () => {
   const base = process.env.HOSTING_TEST_URL || 'http://127.0.0.1:5000';
-  for (const path of ['/', '/como-apoiar/', '/como-apoiar/?smoke=1']) {
+  const pages = [
+    '/', '/projetos/', '/quem-somos/', '/quem-apoia/', '/edital-de-projetos/',
+    '/programa-bolsa-de-permanencia/', '/como-apoiar/', '/como-apoiar/?smoke=1',
+  ];
+  const links = ['/projetos/', '/quem-somos/', '/quem-apoia/', '/como-apoiar/'];
+  let footer;
+  for (const path of pages) {
     const response = await fetch(base + path);
     assert.equal(response.status, 200, path);
     assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/);
     assert.equal(response.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
-    assert.match(await response.text(), /rel="canonical"/);
+    const html = await response.text();
+    assert.match(html, /rel="canonical"/);
+    const nav = html.match(/<nav\b[^>]*id="mainNav"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+    assert(nav, `${path}: missing navigation`);
+    assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), links, path);
+    const pageFooter = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+    assert(pageFooter, `${path}: missing footer`);
+    footer ??= pageFooter;
+    assert.equal(pageFooter, footer, path);
   }
   const normalized = await fetch(base + '/como-apoiar?smoke=1');
   assert.equal(normalized.status, 200);

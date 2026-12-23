@@ -6,17 +6,28 @@ const crypto = require('crypto');
 const routes = ['quem-somos', 'quem-apoia', 'projetos'];
 const programs = ['edital-de-projetos', 'programa-bolsa-de-permanencia'];
 const pages = ['', 'como-apoiar', ...routes, ...programs];
+const navigation = [
+  ['/projetos/', 'Projetos'],
+  ['/quem-somos/', 'Quem somos'],
+  ['/quem-apoia/', 'Quem apoia'],
+  ['/como-apoiar/', 'Apoiar o Fundo'],
+];
 const sitemap = fs.readFileSync('frontend/sitemap.xml', 'utf8');
+const siteCss = fs.readFileSync('frontend/assets/css/site.css');
+const siteVersion = crypto.createHash('sha256').update(siteCss).digest('hex').slice(0, 12);
 const css = fs.readFileSync('frontend/assets/css/institutional.css', 'utf8');
 const cssVersion = crypto.createHash('sha256').update(css).digest('hex').slice(0, 12);
 
 for (const page of pages) {
   const file = path.join('frontend', page, 'index.html');
   const html = fs.readFileSync(file, 'utf8');
+  assert(html.includes(`href="/assets/css/site.css?v=${siteVersion}"`), `${file}: outdated site stylesheet`);
   const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)[0];
-  for (const route of routes) {
-    assert(nav.includes(`href="/${route}/"`), `${file}: navigation to ${route}`);
-  }
+  const links = [...nav.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  assert.deepStrictEqual(links.map(([, href, label]) => [href, label]), navigation, file);
+  const activeRoute = programs.includes(page) ? 'projetos' : page;
+  const current = links.filter(([link]) => link.includes('aria-current="page"'));
+  assert.deepStrictEqual(current.map(([, href]) => href), page ? [`/${activeRoute}/`] : [], file);
   assert.strictEqual((html.match(/<h1\b/g) || []).length, 1, `${file}: one main heading`);
   assert(!/\p{L}\?\p{L}|\?\?|\uFFFD/u.test(html.replace(/<[^>]*>/g, ' ')), `${file}: broken encoding`);
   for (const program of programs) {
@@ -35,8 +46,6 @@ for (const page of pages) {
     }
   }
   if (routes.includes(page) || programs.includes(page)) {
-    const activeRoute = programs.includes(page) ? 'projetos' : page;
-    assert(nav.includes(`href="/${activeRoute}/" aria-current="page"`));
     assert(html.includes('class="skip-link"'));
     assert(html.includes('/assets/css/institutional.css'));
     assert(html.includes(`/assets/css/institutional.css?v=${cssVersion}`), `${file}: outdated stylesheet version`);

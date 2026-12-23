@@ -15,6 +15,8 @@
   const donorStep = $("#donorStep");
   const backButton = $("#backToContribution");
   const submitButton = form.querySelector("button[type='submit']");
+  const progressItems = $$(".donation-progress-item");
+  const visitedStages = new Set(["contribution"]);
   let currentStage = "contribution";
   const paymentStage = $("#paymentStage");
   const successStage = $("#successStage");
@@ -31,6 +33,7 @@
   let activeSession = readSession();
   let pollTimer = null;
   let polling = false;
+  let redirectTimer = null;
 
   function formatBRL(value) {
     return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
@@ -127,33 +130,57 @@
   }
 
   function validateQuestionnaire() {
-    if (!form.reportValidity()) return "Revise os campos obrigatórios antes de continuar.";
-    if (!validCpf($("#donorCpf").value)) return "Informe um CPF válido.";
+    if (!form.reportValidity()) {
+      const messages = {
+        donorName: "Informe seu nome completo para continuar.",
+        donorEmail: "Informe um e-mail válido para continuar.",
+        donorCpf: "Informe seu CPF para continuar.",
+        privacyAcknowledgement: "Confirme que você leu a informação sobre o uso dos seus dados.",
+      };
+      return messages[form.querySelector("input:invalid")?.id] || "Revise os campos obrigatórios antes de continuar.";
+    }
+    if (!validCpf($("#donorCpf").value)) {
+      $("#donorCpf").focus();
+      return "Informe um CPF válido.";
+    }
     return validateContribution();
   }
 
+  function hasCheckout() {
+    return visitedStages.has("payment") && Boolean(activeSession?.donation_id);
+  }
+
   function setProgress(stage) {
-    const order = { contribution: 0, details: 1, payment: 2, done: 3 };
-    $$(".donation-progress-item").forEach((item) => {
-      const itemIndex = order[item.dataset.progress];
-      item.classList.toggle("active", itemIndex <= order[stage]);
-      item.classList.toggle("current", item.dataset.progress === stage);
-      if (item.dataset.progress === stage) item.setAttribute("aria-current", "step");
+    progressItems.forEach((item) => {
+      const current = item.dataset.progress === stage;
+      const visited = visitedStages.has(item.dataset.progress);
+      item.disabled = stage === "done" || backButton.disabled || current || !visited;
+      item.classList.toggle("active", visited || stage === "done");
+      item.classList.toggle("current", current);
+      if (current) item.setAttribute("aria-current", "step");
       else item.removeAttribute("aria-current");
     });
   }
 
   function showStage(stage) {
     currentStage = stage;
+    visitedStages.add(stage);
+    if (stage !== "payment" && redirectTimer) {
+      window.clearTimeout(redirectTimer);
+      redirectTimer = null;
+    }
+    const reviewing = hasCheckout();
     detailsStage.hidden = stage !== "contribution" && stage !== "details";
     contributionStep.hidden = stage !== "contribution";
+    contributionStep.disabled = reviewing;
     donorStep.hidden = stage !== "details";
-    donorStep.disabled = stage !== "details";
+    donorStep.disabled = stage !== "details" || reviewing;
     backButton.hidden = stage !== "details";
-    submitButton.textContent = stage === "contribution" ? "Continuar" : "Continuar para pagamento";
+    submitButton.textContent = reviewing ? "Voltar ao pagamento" : stage === "contribution" ? "Continuar" : "Continuar para pagamento";
     if (stage === "details") {
       const methodLabel = { pix: "Pix pontual", card: "Cartão de crédito", card_recurring: "Contribuição mensal no cartão" };
-      $("#contributionSummary").textContent = `${formatBRL(selectedAmount)} · ${methodLabel[selectedMethod()]}`;
+      const method = reviewing ? activeSession.method : selectedMethod();
+      $("#contributionSummary").textContent = `${formatBRL(selectedAmount)} · ${methodLabel[method]}`;
     }
     paymentStage.hidden = stage !== "payment";
     successStage.hidden = stage !== "done";
@@ -253,8 +280,9 @@
     $("#redirectTitle").textContent = monthlyCard ? "Autorizar contribuição mensal" : response.method === "pix" ? "Continuar para pagamento Pix" : "Continuar para o checkout de cartão";
     $("#redirectCopy").textContent = monthlyCard ? "Revise o valor mensal e autorize a cobrança recorrente no checkout da Stripe. O primeiro pagamento será confirmado pela Stripe." : response.method === "pix" ? "Escaneie o QR Code ou copie o código no checkout da Stripe." : "Os dados do cartão serão tratados exclusivamente pelo checkout hospedado da Stripe.";
     if (response.redirect_url) {
-      setTimeout(() => {
-        if (!document.hidden) window.location.assign(response.redirect_url);
+      redirectTimer = setTimeout(() => {
+        redirectTimer = null;
+        if (currentStage === "payment" && !document.hidden && !redirectPaymentView.hidden) window.location.assign(response.redirect_url);
       }, 1200);
     }
   }
@@ -340,6 +368,26 @@
       history.replaceState({}, "", url.pathname + url.search + url.hash);
       return false;
     }
+    visitedStages.clear();
+    const { donor, amount_cents, program, method } = activeSession;
+    if (donor?.name && donor.email && donor.cpf && amount_cents && program && method) {
+      const amount = amount_cents / 100;
+      const preset = amountButtons.find((button) => Number(button.dataset.amount) === amount);
+      setAmount(amount, preset);
+      if (!preset) customAmount.value = String(amount);
+      methodOptions.forEach((option) => {
+        const radio = option.querySelector("input");
+        radio.checked = radio.value === method;
+        if (radio.checked) option.hidden = radio.disabled = false;
+      });
+      $$("input[name='program']").forEach((radio) => { radio.checked = radio.value === program; });
+      $("#donorName").value = donor.name;
+      $("#donorEmail").value = donor.email;
+      $("#donorCpf").value = formatCpf(donor.cpf);
+      $("#privacyAcknowledgement").checked = true;
+      $("#communicationOptIn").checked = Boolean(donor.communication_opt_in);
+      visitedStages.add("contribution").add("details");
+    }
     showStage("payment");
     redirectPaymentView.hidden = true;
     $("#paymentStageTitle").textContent = "Verificando sua contribuição...";
@@ -361,14 +409,24 @@
     form.addEventListener(type, () => setFormError(""));
   });
 
+  $("#dismissFormError").addEventListener("click", () => {
+    setFormError("");
+    const focusTarget = submitButton.disabled ? $("#contributionStepTitle") : submitButton;
+    focusTarget.focus({ preventScroll: true });
+  });
+
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) setFormError("");
   });
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (submitButton.disabled) return;
+    if (submitButton.disabled || (currentStage !== "contribution" && currentStage !== "details")) return;
     setFormError("");
+    if (hasCheckout()) {
+      showStage("payment");
+      return;
+    }
     if (currentStage === "contribution") {
       const error = validateContribution();
       if (error) setFormError(error);
@@ -384,6 +442,7 @@
     submit.disabled = true;
     backButton.disabled = true;
     submit.textContent = "Preparando pagamento...";
+    setProgress(currentStage);
     try {
       await createIntent();
     } catch (error) {
@@ -391,8 +450,25 @@
     } finally {
       submit.disabled = false;
       backButton.disabled = false;
-      submit.textContent = "Continuar para pagamento";
+      if (currentStage === "details") submit.textContent = "Continuar para pagamento";
+      setProgress(currentStage);
     }
+  });
+
+  progressItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      if (item.disabled) return;
+      const stage = item.dataset.progress;
+      setFormError("");
+      if (!hasCheckout() && stage === "details") {
+        const error = validateContribution();
+        if (error) {
+          setFormError(error);
+          return;
+        }
+      }
+      showStage(stage);
+    });
   });
 
   backButton.addEventListener("click", () => {
@@ -403,6 +479,7 @@
   restartButton.addEventListener("click", () => {
     stopPolling();
     clearSession();
+    visitedStages.clear();
     restartButton.hidden = true;
     $("#paymentWaitTitle").textContent = "Aguardando confirmação";
     showStage("contribution");

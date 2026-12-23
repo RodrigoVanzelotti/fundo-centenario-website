@@ -17,11 +17,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=eec540372088" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=98f000177434" />
 
   <script defer src="../assets/js/site.js"></script>
   <script defer src="../assets/js/config.js"></script>
-  <script defer src="../assets/js/donation.js"></script>
+  <script defer src="../assets/js/donation.js?v=5feb1be31c88"></script>
 </head>
 <body id="inicio">
   <!-- shared:header -->
@@ -48,7 +48,6 @@
   <main>
     <section class="donation-hero">
       <div class="container">
-        <p class="eyebrow">Como apoiar</p>
         <h1>Escolha como você quer fortalecer a Escola de Engenharia.</h1>
         <p class="section-copy">
           Escolha o valor e a forma de contribuição. Depois, indique o programa e preencha seus dados para seguir ao pagamento. Os dados do questionário só são gravados após a confirmação do pagamento.
@@ -59,17 +58,17 @@
     <section class="donation-main" id="contribuir">
       <div class="container donation-layout">
         <article class="donation-panel donation-flow-panel">
-          <div class="donation-progress" aria-label="Etapas da contribuição">
-            <div class="donation-progress-item active" data-progress="contribution" aria-current="step"><strong>Contribuição</strong></div>
-            <div class="donation-progress-item" data-progress="details"><strong>Seus dados</strong></div>
-            <div class="donation-progress-item" data-progress="payment"><strong>Pagamento</strong></div>
-          </div>
+          <nav class="donation-progress" aria-label="Etapas da contribuição">
+            <button type="button" class="donation-progress-item active current" data-progress="contribution" aria-controls="contributionStep" aria-current="step" disabled><strong>Contribuição</strong></button>
+            <button type="button" class="donation-progress-item" data-progress="details" aria-controls="donorStep" disabled><strong>Seus dados</strong></button>
+            <button type="button" class="donation-progress-item" data-progress="payment" aria-controls="paymentStage" disabled><strong>Pagamento</strong></button>
+          </nav>
 
           <section class="donation-stage" id="detailsStage">
             <form id="donationQuestionnaire" novalidate>
-              <div id="contributionStep">
+              <fieldset id="contributionStep" aria-labelledby="contributionStepTitle">
                 <div class="donation-stage-heading">
-                  <h2 tabindex="-1">Como você gostaria de contribuir?</h2>
+                  <h2 id="contributionStepTitle" tabindex="-1">Como você gostaria de contribuir?</h2>
                   <p>Escolha o valor e a forma de contribuição para começar.</p>
                 </div>
                 <div class="donation-choice-grid">
@@ -106,7 +105,7 @@
                   </fieldset>
                 </div>
 
-              </div>
+              </fieldset>
 
               <fieldset class="donation-details-step" id="donorStep" hidden disabled aria-labelledby="donorStepTitle">
                 <div class="donation-stage-heading">
@@ -166,7 +165,10 @@
 
               </fieldset>
 
-              <p class="status-message error" id="formStatus" aria-live="polite" hidden></p>
+              <div class="status-message error donation-form-error">
+                <p id="formStatus" role="alert" hidden></p>
+                <button id="dismissFormError" type="button" aria-label="Fechar mensagem de erro">×</button>
+              </div>
               <div class="donation-form-actions">
                 <button class="button button-outline-dark" id="backToContribution" type="button" hidden>Voltar</button>
                 <button class="button button-primary full contribution-submit" type="submit">Continuar</button>

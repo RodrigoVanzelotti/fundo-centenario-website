@@ -942,7 +942,7 @@ h3 {
 
 /* Donation page */
 .donation-hero {
-  padding: 142px 0 68px;
+  padding: 142px 20px 56px;
   background: var(--white);
 }
 
@@ -957,8 +957,14 @@ h3 {
 }
 
 .donation-main {
-  padding: 0 0 98px;
+  padding: 12px 20px 98px;
   background: var(--white);
+}
+
+.donation-hero > .container,
+.donation-main > .container {
+  width: 100%;
+  max-width: 1180px;
 }
 
 .donation-layout {
@@ -1586,6 +1592,11 @@ h3 {
     padding-top: 124px;
   }
 
+  .donation-hero,
+  .donation-main {
+    padding-inline: 14px;
+  }
+
   .donation-tabs {
     grid-template-columns: 1fr;
   }
@@ -1619,20 +1630,32 @@ h3 {
 .donation-progress-item {
   display: flex;
   align-items: center;
-  gap: 10px;
   min-height: 66px;
   padding: 0 22px;
-  color: var(--muted);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
 }
 
 .donation-progress-item + .donation-progress-item {
   border-left: 1px solid var(--line);
 }
 
-.donation-progress-item span {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.7rem;
-  font-weight: 600;
+.donation-progress-item:not(:disabled) {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.donation-progress-item:not(:disabled):hover {
+  background: var(--soft-blue);
+}
+
+.donation-progress-item:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: -4px;
 }
 
 .donation-progress-item strong {
@@ -1659,6 +1682,10 @@ h3 {
 
 .donation-stage-heading {
   margin-bottom: 28px;
+}
+
+.donation-stage .eyebrow {
+  color: var(--brand-blue);
 }
 
 .donation-stage-heading h2 {
@@ -1721,6 +1748,7 @@ h3 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+  margin-top: 16px;
 }
 
 .program-option,
@@ -1827,6 +1855,7 @@ h3 {
   color: #718293;
 }
 
+#contributionStep,
 .donation-details-step {
   min-width: 0;
   margin: 0;
@@ -1843,6 +1872,37 @@ h3 {
   display: flex;
   gap: 12px;
   margin-top: 24px;
+}
+
+.donation-form-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.donation-form-error:has([hidden]) {
+  display: none;
+}
+
+.donation-form-error p {
+  margin: 0;
+}
+
+.donation-form-error button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+.donation-form-error button:hover {
+  background: var(--white);
 }
 
 .donation-form-actions .contribution-submit {
@@ -1990,9 +2050,9 @@ h3 {
 .success-summary span {
   display: block;
   margin-bottom: 5px;
-  color: var(--muted);
+  color: var(--ink);
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.67rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
 }
 
@@ -2032,15 +2092,10 @@ h3 {
   .donation-progress-item {
     min-height: 58px;
     padding: 0 10px;
-    gap: 6px;
   }
 
   .donation-progress-item strong {
     font-size: 0.72rem;
-  }
-
-  .donation-progress-item span {
-    font-size: 0.61rem;
   }
 
   .program-option {

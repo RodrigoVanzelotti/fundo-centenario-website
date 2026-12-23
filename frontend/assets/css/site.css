@@ -364,7 +364,8 @@ h3 {
 }
 
 .gateway-card {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   min-height: 220px;
   padding: 30px 34px;
   background: var(--white);
@@ -372,18 +373,6 @@ h3 {
 
 .gateway-card + .gateway-card {
   border-left: 1px solid var(--line);
-}
-
-.gateway-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: var(--brand-sky);
-}
-
-.gateway-card.supporter::before {
-  background: var(--brand-mint);
 }
 
 .gateway-kicker {
@@ -422,6 +411,11 @@ h3 {
   margin-bottom: 19px;
   color: var(--muted);
   line-height: 1.6;
+}
+
+.gateway-card > .text-link {
+  align-self: flex-start;
+  margin-top: auto;
 }
 
 /* Opportunities */
@@ -718,7 +712,7 @@ h3 {
 
 .flow-card {
   position: relative;
-  min-height: 255px;
+  min-height: 200px;
   padding: 25px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -915,10 +909,6 @@ h3 {
   border-radius: var(--radius-lg);
   color: var(--white);
   background: var(--brand-blue);
-}
-
-.support-cta .support-box {
-  border-top: 5px solid var(--brand-sky);
 }
 
 .support-box h2 {

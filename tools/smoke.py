@@ -28,7 +28,7 @@ def main():
             if args.production:
                 assert response.headers.get("Strict-Transport-Security"), path
             if path == "/api/donations/options":
-                assert json.load(response)["methods"] == ["pix", "card", "card_recurring"]
+                assert json.load(response)["methods"] == ["pix", "card", "card_recurring", "boleto"]
     for path in ("/backend/.env", "/backend/data/confirmed_donations.jsonl", "/mock-psp/card/removed", "/api/mock/removed/confirm") + (("/openapi.json", "/api/docs") if args.production else ()):
         try:
             urlopen(Request(base + path, headers=headers), timeout=20).close()

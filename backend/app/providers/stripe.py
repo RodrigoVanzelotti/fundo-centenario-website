@@ -27,13 +27,16 @@ class StripePaymentProvider:
             raise ValueError("Configure STRIPE_WEBHOOK_SECRET para este endpoint.")
         if self.live_mode and urlsplit(settings.public_base_url).scheme != "https":
             raise ValueError("PUBLIC_BASE_URL deve usar HTTPS em produção.")
-        self.supported_methods = (PaymentMethod.PIX, PaymentMethod.CARD, PaymentMethod.CARD_RECURRING)
+        self.supported_methods = (PaymentMethod.PIX, PaymentMethod.CARD, PaymentMethod.CARD_RECURRING, PaymentMethod.BOLETO)
 
     async def create_pix(self, request: PaymentStartRequest) -> PaymentStartResult:
         return await self._create_checkout(request, "pix", recurring=False)
 
     async def create_card_checkout(self, request: PaymentStartRequest) -> PaymentStartResult:
         return await self._create_checkout(request, "card", recurring=False)
+
+    async def create_boleto_checkout(self, request: PaymentStartRequest) -> PaymentStartResult:
+        return await self._create_checkout(request, "boleto", recurring=False)
 
     async def create_recurring_checkout(self, request: PaymentStartRequest) -> PaymentStartResult:
         return await self._create_checkout(request, "card", recurring=True)
@@ -162,9 +165,11 @@ class StripePaymentProvider:
             # Checkout completion proves enrollment, not settlement of a subscription invoice.
             status = "failed" if event_type.endswith(("failed", "expired")) else "authorized"
         elif obj.get("mode") == "payment":
-            if method not in (PaymentMethod.PIX, PaymentMethod.CARD):
+            if method not in (PaymentMethod.PIX, PaymentMethod.CARD, PaymentMethod.BOLETO):
                 raise ValueError("Método incompatível com pagamento pontual.")
-            if event_type.endswith(("completed", "async_payment_succeeded")) and obj.get("payment_status") == "paid":
+            if method == PaymentMethod.BOLETO and event_type == "checkout.session.completed":
+                status = "awaiting_boleto"
+            elif event_type.endswith(("completed", "async_payment_succeeded")) and obj.get("payment_status") == "paid":
                 amount = obj.get("amount_total")
                 status = "paid"
             elif event_type.endswith(("failed", "expired")):

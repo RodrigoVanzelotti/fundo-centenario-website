@@ -118,8 +118,11 @@ def main():
                         page = context.new_page()
                         page.goto(BASE + '/como-apoiar/')
                         page.locator('#customAmount').fill('10')
-                        page.locator(f'input[name=method][value={method}]').check()
-                        page.locator('button[type=submit]').click()
+                        if method == 'card_recurring':
+                            page.locator('#monthlyFrequency').check()
+                        else:
+                            page.locator('#monthlyFrequency').uncheck()
+                            page.locator(f'input[name=method][value={method}]').check()
                         page.locator('input[name=program][value=geral]').check()
                         page.locator('#donorName').fill(DONOR['name'])
                         page.locator('#donorEmail').fill(DONOR['email'])
@@ -157,7 +160,7 @@ def main():
                             assert client.get(status_path, headers=headers).json()['status'] == 'failed'
                             assert not service.confirmed_donations.contains(intent['donation_id'])
                             page.locator('#restartContribution').click()
-                            page.locator('#contributionStep').wait_for(state='visible')
+                            page.locator('#detailsStage').wait_for(state='visible')
                             sessions.remove(session_id)
                             print('PASS: cancellation is not payment; signed expiration permits a new attempt without saving PII', flush=True)
                             context.close()

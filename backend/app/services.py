@@ -12,6 +12,8 @@ from starlette.concurrency import run_in_threadpool
 from .config import Settings
 from .emailer import DonationEmailSender
 from .models import (
+    BOLETO_MAX_CENTS,
+    BOLETO_MIN_CENTS,
     ConfirmedDonationRecord,
     DonationFinalizeRequest,
     DonationIntentRequest,
@@ -90,6 +92,8 @@ class PaymentService:
     async def create_intent(self, payload: DonationIntentRequest, idempotency_key: str | None = None) -> DonationIntentResponse:
         if payload.method not in self.provider.supported_methods:
             raise HTTPException(status_code=422, detail="Forma de contribuição indisponível.")
+        if payload.method == PaymentMethod.BOLETO and not BOLETO_MIN_CENTS <= payload.amount_cents <= BOLETO_MAX_CENTS:
+            raise HTTPException(status_code=422, detail="Para boleto, informe um valor entre R$ 5,00 e R$ 49.999,99.")
         if idempotency_key is not None:
             try:
                 if str(uuid.UUID(idempotency_key)) != idempotency_key:
@@ -122,6 +126,8 @@ class PaymentService:
                 result = await self.provider.create_pix(start_request)
             elif payload.method == PaymentMethod.CARD_RECURRING:
                 result = await self.provider.create_recurring_checkout(start_request)
+            elif payload.method == PaymentMethod.BOLETO:
+                result = await self.provider.create_boleto_checkout(start_request)
             else:
                 result = await self.provider.create_card_checkout(start_request)
         except Exception as exc:
@@ -190,6 +196,8 @@ class PaymentService:
         status_value = pending.provider_status
         if status_value == "authorized":
             message = "Autorização concluída. A contribuição será registrada quando o primeiro pagamento for confirmado."
+        elif status_value == "awaiting_boleto":
+            message = "Boleto emitido. Depois do pagamento, a confirmação pode levar até um dia útil."
         elif status_value == "failed":
             message = "O pagamento não foi concluído. Você pode iniciar uma nova tentativa."
         else:
@@ -289,6 +297,10 @@ class PaymentService:
             donor_email=str(pending.donor.email),
             donor_cpf=pending.donor.cpf,
             communication_opt_in=pending.donor.communication_opt_in,
+            anonymous=pending.donor.anonymous,
+            engineering_course=pending.donor.engineering_course,
+            graduation_year=pending.donor.graduation_year,
+            graduation_institution=pending.donor.graduation_institution,
             created_at=pending.created_at,
             confirmed_at=confirmation.confirmed_at,
         )
@@ -375,6 +387,10 @@ class PaymentService:
                 donor_email=str(payload.donor.email),
                 donor_cpf=payload.donor.cpf,
                 communication_opt_in=payload.donor.communication_opt_in,
+                anonymous=payload.donor.anonymous,
+                engineering_course=payload.donor.engineering_course,
+                graduation_year=payload.donor.graduation_year,
+                graduation_institution=payload.donor.graduation_institution,
                 created_at=confirmation.confirmed_at,
                 confirmed_at=confirmation.confirmed_at,
             )

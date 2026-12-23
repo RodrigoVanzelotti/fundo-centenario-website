@@ -235,6 +235,23 @@ def test_hosted_one_time_checkout(integration, method):
     assert service.get_status(response.donation_id, response.status_token).persisted
 
 
+@pytest.mark.parametrize("amount", [499, 5_000_000])
+def test_boleto_rejects_amount_outside_stripe_limits(integration, amount):
+    service, _, _, _, requests, _ = integration
+    before = len(requests)
+    request = payload("boleto").model_copy(update={"amount_cents": amount})
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(service.create_intent(request))
+    assert error.value.status_code == 422
+    assert len(requests) == before
+
+
+def test_unknown_engineering_course_rejected():
+    donor = payload().donor.model_dump()
+    with pytest.raises(ValidationError):
+        DonationIntentRequest(**{**payload().model_dump(), "donor": {**donor, "engineering_course": "Outro curso"}})
+
+
 def test_local_store_rolls_back_failed_write_and_rejects_corruption(tmp_path, monkeypatch):
     store = JsonlStore(tmp_path / "test.jsonl", "id")
     import backend.app.storage as storage
@@ -324,7 +341,7 @@ def test_api_endpoints_and_secrets_are_not_exposed(integration, monkeypatch):
     async def check():
         async with real_client(transport=httpx.ASGITransport(app=main.app), base_url="http://testserver") as client:
             options = await client.get("/api/donations/options")
-            assert options.json() == {"methods": ["pix", "card", "card_recurring"]}
+            assert options.json() == {"methods": ["pix", "card", "card_recurring", "boleto"]}
             assert settings.stripe_secret_key not in options.text
             denied = await client.get(f"/api/donations/{response.donation_id}/status", headers={"X-Donation-Token": "invalid"})
             assert denied.status_code == 404

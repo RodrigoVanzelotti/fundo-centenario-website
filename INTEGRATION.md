@@ -15,7 +15,7 @@ PUBLIC_BASE_URL=http://localhost:8000
 
 Use a chave `sk_test_...` ou uma chave restrita `rk_test_...` com permissão de criar Checkout Sessions. `STRIPE_WEBHOOK_SECRET` deve conter o `whsec_...` do endpoint que envia os eventos. Não reutilize o segredo da CLI no endpoint de produção. O modo test/live é identificado pela chave injetada, e o webhook deve corresponder a esse modo. Não há seleção de provedor ou de segredos no código.
 
-No Dashboard, habilite cartão e, se desejado, Pix pontual para a conta. Cadastre um destino de **snapshot events da própria conta**, na mesma versão indicada por `STRIPE_API_VERSION`, com URL:
+No Dashboard, habilite cartão, Pix pontual e [boleto](https://dashboard.stripe.com/settings/payment_methods) na conta Stripe brasileira. Cadastre um destino de **snapshot events da própria conta**, na mesma versão indicada por `STRIPE_API_VERSION`, com URL:
 
 ```text
 https://SEU_DOMINIO/api/webhooks/stripe
@@ -35,7 +35,15 @@ Selecione estes eventos:
 
 Metadata de sessão e assinatura contém somente referência da contribuição, hash do token, programa, método e valor. A Stripe copia a metadata da assinatura para `parent.subscription_details.metadata` da fatura. Nome, e-mail e CPF do formulário não são enviados nesta metadata nem na requisição de criação; o Checkout coleta as informações necessárias ao processamento.
 
-`GET /api/donations/options` informa os métodos disponíveis sem credenciais. Com Stripe, a UI mostra Pix pontual, cartão pontual e **Contribuição mensal no cartão** (`card_recurring`). Pix pontual também usa o Checkout hospedado para exibir o QR Code. O cancelamento do Checkout retorna ao formulário; o retorno de sucesso consulta o status autenticado no backend. Pix Automático não é oferecido nesta integração.
+`GET /api/donations/options` informa os métodos disponíveis sem credenciais. Com Stripe, a UI oferece doações únicas por Pix, cartão ou boleto (`boleto`) e doações mensais no cartão (`card_recurring`). Pix pontual também usa o Checkout hospedado para exibir o QR Code. O cancelamento do Checkout retorna ao formulário; o retorno de sucesso consulta o status autenticado no backend. Pix Automático não é oferecido nesta integração.
+
+## Boleto bancário
+
+O Checkout hospedado em BRL aceita doações únicas de R$ 5,00 a R$ 49.999,99. O formulário abre a Stripe em outra aba para manter a consulta de status no Fundo. A Stripe exibe o boleto em sua própria página após a emissão.
+
+`checkout.session.completed` indica que o boleto foi emitido. Somente `checkout.session.async_payment_succeeded`, com status `paid`, valor esperado e moeda BRL, confirma a doação. A falha ou expiração é sinalizada por `checkout.session.async_payment_failed`. A confirmação pode chegar no próximo dia útil.
+
+Em produção, o cadastro completo, incluindo o curso opcional, depende da sessão que guarda o questionário até a confirmação. Se o doador perder essa sessão antes da confirmação, o webhook ainda registra o pagamento, e a associação ao questionário exige recuperação administrativa. Consulte o [guia de boleto no Stripe Checkout](https://docs.stripe.com/payments/boleto/accept-a-payment?payment-ui=checkout) para simular emissão, confirmação e expiração no modo de teste.
 
 ### Testar localmente
 

@@ -10,18 +10,18 @@
   <meta property="og:description" content="Apoie oportunidades para estudantes e projetos da Escola de Engenharia da UFRGS." />
   <meta property="og:image" content="https://fundocentenario.com.br/assets/img/logo-horizontal-azul.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Contribua com o Fundo Centenário por Pix ou cartão, com opção de contribuição mensal em checkout seguro." />
+  <meta name="description" content="Contribua com o Fundo Centenário por Pix, cartão ou boleto, com opção de contribuição mensal em checkout seguro." />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <title>Como apoiar | Fundo Centenário</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=02bdada2d9e5" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=d8436ab28e75" />
 
   <script defer src="../assets/js/site.js"></script>
   <script defer src="../assets/js/config.js"></script>
-  <script defer src="../assets/js/donation.js?v=5feb1be31c88"></script>
+  <script defer src="../assets/js/donation.js?v=a4beb00f347c"></script>
 </head>
 <body id="inicio">
   <!-- shared:header -->
@@ -49,74 +49,38 @@
     <section class="donation-hero">
       <div class="container">
         <h1>Escolha como você quer fortalecer a Escola de Engenharia.</h1>
-        <p class="section-copy">
-          Escolha o valor e a forma de contribuição. Depois, indique o programa e preencha seus dados para seguir ao pagamento. Os dados do questionário só são gravados após a confirmação do pagamento.
-        </p>
       </div>
     </section>
 
     <section class="donation-main" id="contribuir">
       <div class="container donation-layout">
-        <article class="donation-panel donation-flow-panel">
-          <nav class="donation-progress" aria-label="Etapas da contribuição">
-            <button type="button" class="donation-progress-item active current" data-progress="contribution" aria-controls="contributionStep" aria-current="step" disabled><strong>Contribuição</strong></button>
-            <button type="button" class="donation-progress-item" data-progress="details" aria-controls="donorStep" disabled><strong>Seus dados</strong></button>
-            <button type="button" class="donation-progress-item" data-progress="payment" aria-controls="paymentStage" disabled><strong>Pagamento</strong></button>
-          </nav>
-
+        <div class="donation-flow">
           <section class="donation-stage" id="detailsStage">
-            <form id="donationQuestionnaire" novalidate>
-              <fieldset id="contributionStep" aria-labelledby="contributionStepTitle">
-                <div class="donation-stage-heading">
-                  <h2 id="contributionStepTitle" tabindex="-1">Como você gostaria de contribuir?</h2>
-                  <p>Escolha o valor e a forma de contribuição para começar.</p>
+            <form id="donationQuestionnaire" novalidate method="post">
+              <div class="field-group">
+                <span class="field-label" id="contributionAmountTitle" tabindex="-1">Valor da contribuição</span>
+                <div class="amount-options" aria-label="Valores sugeridos">
+                  <button class="amount-button" type="button" data-amount="50">R$ 50</button>
+                  <button class="amount-button active" type="button" data-amount="100">R$ 100</button>
+                  <button class="amount-button" type="button" data-amount="250">R$ 250</button>
+                  <button class="amount-button" type="button" data-amount="500">R$ 500</button>
                 </div>
-                <div class="donation-choice-grid">
-                  <div class="field-group">
-                    <span class="field-label">Valor da contribuição</span>
-                    <div class="amount-options" aria-label="Valores sugeridos">
-                      <button class="amount-button" type="button" data-amount="50">R$ 50</button>
-                      <button class="amount-button active" type="button" data-amount="100">R$ 100</button>
-                      <button class="amount-button" type="button" data-amount="250">R$ 250</button>
-                      <button class="amount-button" type="button" data-amount="500">R$ 500</button>
-                    </div>
-                    <label class="custom-amount-wrap">
-                      <span class="custom-amount-prefix">R$</span>
-                      <input class="custom-amount" id="customAmount" inputmode="decimal" type="number" min="1" max="999999.99" step="0.01" placeholder="Outro valor" aria-label="Outro valor de contribuição" />
-                    </label>
-                  </div>
+                <label class="custom-amount-wrap">
+                  <span class="custom-amount-prefix">R$</span>
+                  <input class="custom-amount" id="customAmount" inputmode="decimal" type="number" min="1" max="999999.99" step="0.01" placeholder="Outro valor" aria-label="Outro valor de contribuição" />
+                </label>
+              </div>
 
-                  <fieldset class="payment-method-fieldset">
-                    <legend>Forma de contribuição</legend>
-                    <div class="payment-method-options">
-                      <label class="payment-method-option selected">
-                        <input type="radio" name="method" value="pix" checked />
-                        <strong>Pix pontual</strong>
-                      </label>
-                      <label class="payment-method-option">
-                        <input type="radio" name="method" value="card" />
-                        <strong>Cartão de crédito</strong>
-                      </label>
-                      <label class="payment-method-option" hidden>
-                        <input type="radio" name="method" value="card_recurring" disabled />
-                        <strong>Contribuição mensal no cartão</strong>
-                      </label>
-                    </div>
-                  </fieldset>
-                </div>
-
-              </fieldset>
-
-              <fieldset class="donation-details-step" id="donorStep" hidden disabled aria-labelledby="donorStepTitle">
-                <div class="donation-stage-heading">
-                  <h2 id="donorStepTitle" tabindex="-1">Para onde vai o seu apoio?</h2>
-                  <p id="contributionSummary"></p>
-                </div>
-                <fieldset class="program-fieldset">
-                  <legend>Para qual programa você gostaria de destinar principalmente sua contribuição?</legend>
+              <div class="donation-form-section">
+                <h2 id="programTitle">Para onde vai seu apoio?</h2>
+                <fieldset class="program-fieldset" aria-labelledby="programTitle">
                   <div class="program-options">
                     <label class="program-option">
-                      <input type="radio" name="program" value="edital-projetos" checked />
+                      <input type="radio" name="program" value="geral" checked />
+                      <span><strong>Contribuição geral</strong><small>Permite ao Fundo direcionar os recursos de acordo com suas prioridades.</small></span>
+                    </label>
+                    <label class="program-option">
+                      <input type="radio" name="program" value="edital-projetos" />
                       <span><strong>Edital de projetos</strong><small>Apoio a iniciativas de ensino, pesquisa, extensão, infraestrutura e competições.</small></span>
                     </label>
                     <label class="program-option">
@@ -124,24 +88,19 @@
                       <span><strong>Programa de Bolsas de Permanência</strong><small>Apoio a estudantes em situação de vulnerabilidade.</small></span>
                     </label>
                     <label class="program-option">
-                      <input type="radio" name="program" value="mentoria" />
-                      <span><strong>Programa de Mentoria</strong><small>Conexão entre estudantes, alumni e profissionais.</small></span>
-                    </label>
-                    <label class="program-option">
-                      <input type="radio" name="program" value="masterclasses-alumni" />
-                      <span><strong>Masterclasses e conteúdo Alumni</strong><small>Conteúdo, encontros e compartilhamento de trajetórias.</small></span>
-                    </label>
-                    <label class="program-option">
-                      <input type="radio" name="program" value="geral" />
-                      <span><strong>Contribuição geral</strong><small>Permite ao Fundo direcionar os recursos de acordo com suas prioridades.</small></span>
+                      <input type="radio" name="program" value="desenvolvimento-insercao-profissional" />
+                      <span><strong>Programa de Desenvolvimento e Inserção Profissional</strong><small>Apoio à formação de competências e à inserção de estudantes no mercado de trabalho.</small></span>
                     </label>
                   </div>
                 </fieldset>
+              </div>
 
+              <div class="donation-form-section">
+                <h2>Seus dados</h2>
                 <div class="personal-fields">
                   <label class="form-field">
                     <span class="field-label">Nome completo</span>
-                    <input id="donorName" name="name" type="text" autocomplete="name" maxlength="120" required placeholder="Seu nome completo" />
+                    <input id="donorName" name="name" type="text" autocomplete="name" minlength="3" maxlength="120" required placeholder="Seu nome completo" />
                   </label>
                   <label class="form-field">
                     <span class="field-label">E-mail</span>
@@ -151,6 +110,38 @@
                     <span class="field-label">CPF</span>
                     <input id="donorCpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" required placeholder="000.000.000-00" />
                   </label>
+                  <label class="form-field course-field">
+                    <span class="field-label">Curso de Engenharia (opcional)</span>
+                    <select id="donorCourse" name="engineering_course">
+                      <option value="">Selecione seu curso</option>
+                      <option>Engenharia Ambiental</option>
+                      <option>Engenharia Cartográfica e de Agrimensura</option>
+                      <option>Engenharia Civil</option>
+                      <option>Engenharia de Alimentos</option>
+                      <option>Engenharia de Computação</option>
+                      <option>Engenharia de Controle e Automação</option>
+                      <option>Engenharia de Energia</option>
+                      <option>Engenharia de Materiais</option>
+                      <option>Engenharia de Minas</option>
+                      <option>Engenharia de Produção</option>
+                      <option>Engenharia Elétrica</option>
+                      <option>Engenharia Física</option>
+                      <option>Engenharia Hídrica</option>
+                      <option>Engenharia Mecânica</option>
+                      <option>Engenharia Metalúrgica</option>
+                      <option>Engenharia Química</option>
+                      <option>Engenharia de Gestão de Energia</option>
+                      <option>Engenharia de Serviços</option>
+                    </select>
+                  </label>
+                  <label class="form-field">
+                    <span class="field-label">Ano de Formação (opcional)</span>
+                    <input id="graduationYear" name="graduation_year" type="text" inputmode="numeric" pattern="[1-9][0-9]{3}" maxlength="4" placeholder="AAAA" />
+                  </label>
+                  <label class="form-field institution-field">
+                    <span class="field-label">Instituição de Formação (opcional)</span>
+                    <input id="graduationInstitution" name="graduation_institution" type="text" maxlength="160" />
+                  </label>
                 </div>
 
                 <label class="privacy-check">
@@ -158,27 +149,65 @@
                   <span>Estou ciente de que meus dados serão utilizados para identificação, controle interno e comunicações relacionadas à minha contribuição.</span>
                 </label>
 
-                <label class="privacy-check optional">
+                <label class="privacy-check">
                   <input id="communicationOptIn" type="checkbox" />
                   <span>Quero também receber novidades institucionais, oportunidades e informações sobre o impacto do Fundo.</span>
                 </label>
 
-              </fieldset>
+              </div>
+
+              <div class="donation-form-section">
+                <h2 id="paymentMethodTitle">Forma de pagamento</h2>
+                <fieldset class="payment-method-fieldset" aria-labelledby="paymentMethodTitle">
+                  <div class="payment-method-options" id="paymentMethodOptions">
+                    <label class="payment-method-option" hidden>
+                      <input type="radio" name="method" value="card" aria-describedby="acceptedCards" disabled />
+                      <img class="payment-method-icon" src="/assets/img/cartao_de_credito.svg" alt="" width="24" height="24" />
+                      <span class="payment-method-description">
+                        <strong>Cartão de crédito</strong>
+                        <span class="card-brands" aria-hidden="true">
+                          <img src="/assets/img/visa.svg" alt="" width="32" height="21" />
+                          <img src="/assets/img/mastercard.svg" alt="" width="32" height="21" />
+                        </span>
+                      </span>
+                    </label>
+                    <label class="payment-method-option" hidden>
+                      <input type="radio" name="method" value="pix" disabled />
+                      <img class="payment-method-icon" src="/assets/img/pix.svg" alt="" width="24" height="24" />
+                      <strong>Pix</strong>
+                    </label>
+                    <label class="payment-method-option" hidden>
+                      <input type="radio" name="method" value="boleto" disabled />
+                      <img class="payment-method-icon" src="/assets/img/boleto.svg" alt="" width="24" height="24" />
+                      <strong>Boleto bancário</strong>
+                    </label>
+                  </div>
+                  <span id="acceptedCards" hidden>Bandeiras aceitas: Visa e Mastercard.</span>
+                  <p class="payment-method-note" id="paymentMethodNote" role="status"></p>
+                </fieldset>
+                <label class="privacy-check checkout-check" id="monthlyOption" hidden>
+                  <input type="checkbox" name="frequency" id="monthlyFrequency" checked disabled />
+                  <span>Continuar doando mensalmente</span>
+                </label>
+                <label class="privacy-check checkout-check">
+                  <input type="checkbox" name="anonymous" id="anonymousDonation" />
+                  <span>Não divulgar meu nome publicamente</span>
+                </label>
+              </div>
 
               <div class="status-message error donation-form-error">
                 <p id="formStatus" role="alert" hidden></p>
                 <button id="dismissFormError" type="button" aria-label="Fechar mensagem de erro">×</button>
               </div>
               <div class="donation-form-actions">
-                <button class="button button-outline-dark" id="backToContribution" type="button" hidden>Voltar</button>
-                <button class="button button-primary full contribution-submit" type="submit">Continuar</button>
+                <output class="donation-total" id="donationTotal"></output>
+                <button class="button button-primary contribution-submit" type="submit" disabled>Continuar para pagamento</button>
               </div>
             </form>
           </section>
 
           <section class="donation-stage" id="paymentStage" hidden>
             <div class="donation-stage-heading">
-              <p class="eyebrow">Pagamento</p>
               <h2 id="paymentStageTitle" tabindex="-1">Aguardando pagamento.</h2>
               <p id="paymentStageCopy">Finalize a contribuição no ambiente indicado abaixo.</p>
             </div>
@@ -189,7 +218,7 @@
                 <h3 id="redirectTitle">Abrindo ambiente seguro da Stripe</h3>
                 <p id="redirectCopy">Os dados de pagamento serão tratados pela Stripe. O Fundo não recebe número do cartão, CVV ou credenciais bancárias.</p>
               </div>
-              <a class="button button-primary" id="redirectButton" href="#">Continuar na Stripe</a>
+              <a class="button button-primary" id="redirectButton" href="#" rel="noopener noreferrer">Continuar na Stripe</a>
             </div>
 
             <div class="payment-wait-card">
@@ -216,7 +245,7 @@
               <a class="button button-outline-dark" href="../#impacto">Ver impacto do Fundo</a>
             </div>
           </section>
-        </article>
+        </div>
 
       </div>
     </section>

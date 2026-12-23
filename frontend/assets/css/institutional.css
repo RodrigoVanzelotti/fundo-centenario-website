@@ -179,43 +179,38 @@
   padding-block: 48px;
 }
 
-.program-facts {
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 36px;
-  margin: 28px 0 32px;
-}
-
-.program-facts dt {
-  margin-bottom: 8px;
-  font-weight: 700;
-}
-
-.program-facts dd {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.75;
-}
-
 .application-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  margin: 20px 0 0;
   padding-left: 24px;
   line-height: 1.65;
 }
 
-.application-steps p {
-  margin: 8px 0 0;
-  color: var(--muted);
+.application-steps > li + li {
+  margin-top: 24px;
 }
 
-.program-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  margin-top: 28px;
+.application-steps > li::marker {
+  color: var(--brand-blue);
+  font-weight: 700;
+}
+
+.application-steps h3 {
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.reading-content .application-steps p {
+  margin-bottom: 8px;
+}
+
+.application-steps ul {
+  padding-left: 20px;
+  color: var(--ink);
+}
+
+.application-steps ul li + li {
+  margin-top: 8px;
 }
 
 .program-note {
@@ -318,7 +313,8 @@
   line-height: 1.35;
 }
 
-.about-content h2 {
+.about-content h2,
+.edital-content h2 {
   font-size: 1.5rem;
 }
 
@@ -476,12 +472,6 @@
 }
 
 @media (max-width: 640px) {
-  .program-facts,
-  .application-steps {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
   .institutional-page .section {
     padding-block: 32px;
   }

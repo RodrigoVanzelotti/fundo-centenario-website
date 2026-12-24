@@ -1,10 +1,29 @@
 """Deployment contracts and privacy of request telemetry, using synthetic inputs."""
 import asyncio
 import json
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 from xml.etree import ElementTree
 
 import httpx
+
+
+def test_frontend_sync_accepts_lf_and_crlf_stylesheets(tmp_path):
+    shutil.copytree("tools/frontend", tmp_path / "tools/frontend")
+    script = tmp_path / "tools/sync_frontend.py"
+    shutil.copyfile("tools/sync_frontend.py", script)
+    stylesheet = tmp_path / "frontend/assets/css/site.css"
+    stylesheet.parent.mkdir(parents=True)
+    shutil.copyfile("frontend/index.html", tmp_path / "frontend/index.html")
+    css = b"body {\n  margin: 0;\n}\n"
+    stylesheet.write_bytes(css)
+    command = [sys.executable, str(script)]
+    subprocess.run(command, check=True)
+
+    stylesheet.write_bytes(css.replace(b"\n", b"\r\n"))
+    subprocess.run([*command, "--check"], check=True)
 
 
 def test_static_hosting_artifact_and_api_boundary():

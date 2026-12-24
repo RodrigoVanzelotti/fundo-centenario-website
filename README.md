@@ -44,7 +44,7 @@ O menu principal contém Projetos, Quem somos, Quem apoia e Apoiar o Fundo. Cada
 
 O cabeçalho e o rodapé são definidos em `tools/frontend/header.html` e `tools/frontend/footer.html`. Depois de editar um componente ou `frontend/assets/css/site.css`, rode `python tools/sync_frontend.py` para atualizar os blocos gerados e a versão do CSS nas páginas de `frontend/`. A CI verifica a sincronização. O HTML servido já contém os componentes.
 
-Todas as páginas usam `frontend/assets/css/site.css`. O script calcula o hash desse arquivo com finais de linha LF para gerar a versão de cache.
+Todas as páginas usam `frontend/assets/css/site.css`. O script normaliza os finais de linha para LF antes de calcular a versão de cache, que fica igual no Windows e no Linux.
 
 ### Cadastros e vagas
 

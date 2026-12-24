@@ -12,7 +12,8 @@ def main() -> None:
     tools_dir = Path(__file__).resolve().parent
     frontend = tools_dir.parent / "frontend"
     site_css = frontend / "assets/css/site.css"
-    site_version = sha256(site_css.read_bytes()).hexdigest()[:12]
+    css_bytes = site_css.read_bytes().replace(b"\r\n", b"\n")
+    site_version = sha256(css_bytes).hexdigest()[:12]
     components = {
         name: (tools_dir / "frontend" / f"{name}.html").read_text(encoding="utf-8").rstrip()
         for name in ("header", "footer")

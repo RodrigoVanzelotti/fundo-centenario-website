@@ -16,9 +16,8 @@ const navigation = [
   ['/como-apoiar/', 'Apoiar o Fundo'],
 ];
 const sitemap = fs.readFileSync('frontend/sitemap.xml', 'utf8');
-const siteCss = fs.readFileSync('frontend/assets/css/site.css');
-const siteVersion = crypto.createHash('sha256').update(siteCss).digest('hex').slice(0, 12);
-const css = siteCss.toString('utf8');
+const css = fs.readFileSync('frontend/assets/css/site.css', 'utf8').replace(/\r\n/g, '\n');
+const siteVersion = crypto.createHash('sha256').update(css).digest('hex').slice(0, 12);
 
 for (const page of pages) {
   const file = path.join('frontend', page, 'index.html');

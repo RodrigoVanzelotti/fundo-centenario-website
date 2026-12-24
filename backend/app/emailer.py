@@ -11,7 +11,10 @@ from string import Template
 from urllib.parse import urlsplit
 
 from .config import Settings
-from .models import ConfirmedDonationRecord, PaymentMethod
+from .models import ConfirmedDonationRecord, JobSubmission, PaymentMethod
+
+
+JOB_RECIPIENT = "fundocentenario@fundocentenario.com.br"
 
 
 class DonationEmailSender:
@@ -69,7 +72,24 @@ class DonationEmailSender:
     def send(self, donor: ConfirmedDonationRecord, amount_cents: int, payment_id: str) -> None:
         if not self.settings.email_enabled:
             return
-        message = self.message(donor, amount_cents, payment_id)
+        self._send_message(self.message(donor, amount_cents, payment_id), donor.donor_email)
+
+    def send_job(self, job: JobSubmission) -> None:
+        if not self.settings.email_enabled:
+            raise RuntimeError("Envio de vagas indisponível.")
+        message = EmailMessage()
+        message["Subject"] = "Nova vaga enviada pelo site do Fundo Centenário"
+        message["From"] = Address(display_name=self.settings.email_from_name, addr_spec=self.settings.email_from_address)
+        message["To"] = Address(addr_spec=JOB_RECIPIENT)
+        message["Reply-To"] = Address(addr_spec=job.email)
+        message["Date"] = formatdate(localtime=False)
+        message.set_content(
+            f"Empresa: {job.company}\nContato: {job.name}\nE-mail: {job.email}\n"
+            f"Tipo de vaga: {job.kind}\n\n{job.description}\n"
+        )
+        self._send_message(message, JOB_RECIPIENT)
+
+    def _send_message(self, message: EmailMessage, recipient: str) -> None:
         context = ssl.create_default_context()
         factory = smtplib.SMTP_SSL if self.settings.smtp_security == "ssl" else smtplib.SMTP
         kwargs = {"timeout": 10}
@@ -81,4 +101,4 @@ class DonationEmailSender:
                 client.starttls(context=context)
                 client.ehlo()
             client.login(self.settings.smtp_username, self.settings.smtp_password)
-            client.send_message(message, from_addr=self.settings.email_from_address, to_addrs=[donor.donor_email])
+            client.send_message(message, from_addr=self.settings.email_from_address, to_addrs=[recipient])

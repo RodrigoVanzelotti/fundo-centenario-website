@@ -32,16 +32,25 @@ Rotas do site:
 - `/projetos/` -> programas
 - `/edital-de-projetos/` -> critérios, participação e resultados
 - `/programa-bolsa-de-permanencia/` -> bolsas e contato para seleção
+- `/programa-de-mentoria/` -> programa, inscrições e mentores
+- `/comunidade-alumni/` -> cadastro da comunidade de ex-alunos
+- `/vagas-e-carreira/` -> grupo de vagas, ficha para empresas e podcast
 - `/como-apoiar/` -> questionário + fluxo de pagamento
 - `/api/*` -> backend
 
-As páginas institucionais usam o tema compartilhado do site e conteúdo adaptado das referências oficiais: [Quem somos](https://www.fundocentenario.com.br/quem-somos), [Quem apoia](https://www.fundocentenario.com.br/quem-apoia) e [Projetos](https://www.fundocentenario.com.br/projetos). Edital de Projetos e Bolsas de Permanência possuem páginas locais. Projetos, Quem somos e Quem apoia compartilham uma coluna de leitura centralizada em fundo branco, a mesma hierarquia de títulos e o botão Apoiar o Fundo ao final do conteúdo. Os programas apresentam elegibilidade, funcionamento e participação. Quem somos apresenta história, fundo patrimonial, governança e prestação de contas. Relatórios anteriores e resultados ficam em seções expansíveis. Apenas documentos e o formulário oficial de inscrição continuam externos. A página de bolsas direciona dúvidas sobre seleções para o email institucional, sem anunciar inscrições abertas. Os links estão disponíveis no cabeçalho e na página inicial. O CSS institucional usa `?v=` com os primeiros 12 caracteres do SHA-256 do arquivo para evitar versões antigas em cache. Ao editar esse CSS, atualize as referências nas páginas; o teste estático verifica essa correspondência.
+O material editorial vem de `Website Fundo/1 Documento final`, com imagens complementares de `Website Fundo/2 Material extra` para a home e a página Quem apoia. As imagens publicadas ficam em `frontend/assets/img/fundo/`. A página de Bolsas encaminha dúvidas sobre seleção ao e-mail institucional. Os formulários de inscrição do Edital e de Mentoria continuam em seus destinos oficiais.
 
 O menu principal contém Projetos, Quem somos, Quem apoia e Apoiar o Fundo. Cada item leva à página correspondente.
 
 O cabeçalho e o rodapé são definidos em `tools/frontend/header.html` e `tools/frontend/footer.html`. Depois de editar um componente ou `frontend/assets/css/site.css`, rode `python tools/sync_frontend.py` para atualizar os blocos gerados e a versão do CSS nas páginas de `frontend/`. A CI verifica a sincronização. O HTML servido já contém os componentes.
 
-O arquivo `frontend/assets/css/institutional.css` usa finais de linha LF, fixados em `.gitattributes`, para que o hash de versão seja o mesmo em Windows e Linux.
+Todas as páginas usam `frontend/assets/css/site.css`. O script calcula o hash desse arquivo com finais de linha LF para gerar a versão de cache.
+
+### Cadastros e vagas
+
+- `POST /api/alumni` grava na coleção privada `${FIRESTORE_PREFIX}alumni_registrations` pelo backend. Um novo envio com o mesmo e-mail normalizado preserva o cadastro já recebido. A equipe pode tratar correções diretamente na coleção. Os campos e as preferências de comunicação ficam separados dos dados de contribuição.
+- `POST /api/vagas` envia a ficha para `fundocentenario@fundocentenario.com.br` pelo SMTP configurado. A confirmação aparece após o aceite do servidor SMTP. A aplicação usa o e-mail do contato como endereço de resposta e mantém um único destinatário institucional.
+- Os dois formulários usam o Firestore para limitar os envios por minuto. Para testar o cadastro localmente, configure a conexão com o emulador do Firestore. Para testar o envio de vagas, configure também `EMAIL_ENABLED=true` e um servidor SMTP de teste. A suíte automatizada usa dados fictícios e simula o transporte.
 
 ## Métodos implementados
 

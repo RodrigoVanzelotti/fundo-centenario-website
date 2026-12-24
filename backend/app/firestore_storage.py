@@ -95,6 +95,7 @@ class FirestoreRepository:
         self.outbox = FirestoreStore(self.client, prefix + "thank_you_outbox", "provider_payment_id")
         self.sent = FirestoreStore(self.client, prefix + "thank_you_sent", "provider_payment_id")
         self.intents = FirestoreStore(self.client, prefix + "intents", "key")
+        self.alumni = FirestoreStore(self.client, prefix + "alumni_registrations", "email")
         self.limits = self.client.collection(prefix + "rate_limits")
         self.email_enabled = settings.email_enabled
 
@@ -204,10 +205,10 @@ class FirestoreRepository:
     def save_intent(self, key: str, response: dict):
         self.intents.ref(key).update({"response": response}, **RPC)
 
-    def allow_intent(self, limit: int):
-        # ponytail: global budget bounds PSP sessions; use a trusted per-client edge limit if traffic grows.
+    def allow_submission(self, scope: str, limit: int):
+        # shortcut: shared per-form budget, use trusted per-client limits if traffic grows.
         now = datetime.now(timezone.utc)
-        reference = self.limits.document("intents-" + str(int(time.time() // 60)))
+        reference = self.limits.document(f"{scope}-{int(time.time() // 60)}")
 
         @firestore.transactional
         def write(transaction):

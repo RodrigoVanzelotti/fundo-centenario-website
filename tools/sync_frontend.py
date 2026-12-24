@@ -17,7 +17,10 @@ def main() -> None:
         name: (tools_dir / "frontend" / f"{name}.html").read_text(encoding="utf-8").rstrip()
         for name in ("header", "footer")
     }
-    project_pages = {"/edital-de-projetos/", "/programa-bolsa-de-permanencia/"}
+    project_pages = {
+        "/edital-de-projetos/", "/programa-bolsa-de-permanencia/",
+        "/programa-de-mentoria/", "/comunidade-alumni/", "/vagas-e-carreira/",
+    }
     updates = {}
     for page in sorted(frontend.rglob("index.html")):
         original = page.read_text(encoding="utf-8")

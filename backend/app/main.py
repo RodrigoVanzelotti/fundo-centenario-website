@@ -6,18 +6,29 @@ import logging
 import time
 import uuid
 from contextlib import asynccontextmanager, suppress
+from datetime import datetime, timezone
 
 from fastapi import FastAPI, Header, HTTPException, Request, status
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 from .config import settings
-from .models import DonationFinalizeRequest, DonationIntentRequest, DonationIntentResponse, DonationOptionsResponse, DonationStatusResponse
+from .models import (
+    AlumniRegistration,
+    DonationFinalizeRequest,
+    DonationIntentRequest,
+    DonationIntentResponse,
+    DonationOptionsResponse,
+    DonationStatusResponse,
+    JobSubmission,
+)
 from .providers.stripe import StripePaymentProvider
-from .services import PaymentService
 from .scheduler_auth import verify_scheduler
+from .services import PaymentService
 
 
 settings.validate_runtime()
@@ -117,6 +128,13 @@ if settings.cors_origins:
     )
 
 
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError):
+    if request.url.path in {"/api/alumni", "/api/vagas"}:
+        return JSONResponse({"detail": "Revise os dados do formulário."}, status_code=422)
+    return await request_validation_exception_handler(request, exc)
+
+
 @app.get("/api/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "provider": provider.name}
@@ -145,6 +163,32 @@ def process_emails(authorization: str = Header("")) -> dict[str, int]:
 @app.get("/api/donations/options", response_model=DonationOptionsResponse)
 def donation_options() -> DonationOptionsResponse:
     return DonationOptionsResponse(methods=list(provider.supported_methods))
+
+
+@app.post("/api/alumni", status_code=status.HTTP_204_NO_CONTENT)
+def register_alumni(payload: AlumniRegistration) -> None:
+    repository = service.repository
+    if repository is None:
+        raise HTTPException(status_code=503, detail="Cadastro temporariamente indisponível.")
+    now = datetime.now(timezone.utc)
+    if payload.graduation_year > now.year or (payload.course == "Outro") != bool(payload.other_course):
+        raise HTTPException(status_code=422, detail="Confira o curso e o ano de formatura.")
+    if not repository.allow_submission("alumni", 30):
+        raise HTTPException(status_code=429, detail="Muitas tentativas. Aguarde um minuto.", headers={"Retry-After": "60"})
+    record = payload.model_dump(mode="json")
+    record["email"] = payload.email.casefold()
+    record["registered_at"] = now
+    repository.alumni.append_once(record)
+
+
+@app.post("/api/vagas", status_code=status.HTTP_204_NO_CONTENT)
+def submit_job(payload: JobSubmission) -> None:
+    repository = service.repository
+    if repository is None or not settings.email_enabled:
+        raise HTTPException(status_code=503, detail="Envio temporariamente indisponível. Use o e-mail da equipe.")
+    if not repository.allow_submission("vagas", 12):
+        raise HTTPException(status_code=429, detail="Muitas tentativas. Aguarde um minuto.", headers={"Retry-After": "60"})
+    service.email_sender.send_job(payload)
 
 
 @app.get("/api/donations/{donation_id}/status", response_model=DonationStatusResponse)

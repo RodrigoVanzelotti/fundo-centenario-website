@@ -5,7 +5,8 @@ const assert = require('node:assert/strict');
   const base = process.env.HOSTING_TEST_URL || 'http://127.0.0.1:5000';
   const pages = [
     '/', '/projetos/', '/quem-somos/', '/quem-apoia/', '/edital-de-projetos/',
-    '/programa-bolsa-de-permanencia/', '/como-apoiar/', '/como-apoiar/?smoke=1',
+    '/programa-bolsa-de-permanencia/', '/programa-de-mentoria/', '/comunidade-alumni/',
+    '/vagas-e-carreira/', '/como-apoiar/', '/como-apoiar/?smoke=1',
   ];
   const links = ['/projetos/', '/quem-somos/', '/quem-apoia/', '/como-apoiar/'];
   let footer;

@@ -25,75 +25,76 @@
     `);
   }
 
-  const revealElements = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    revealElements.forEach((element) => revealObserver.observe(element));
-  } else {
-    revealElements.forEach((element) => element.classList.add("visible"));
-  }
-
-  const formatCount = (value, decimals, prefix, suffix) => {
-    const formatted = value.toLocaleString("pt-BR", {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals,
+  const touchImpactPhotos = matchMedia("(hover: none)");
+  for (const photo of document.querySelectorAll(".impact-photo")) {
+    photo.addEventListener("click", () => {
+      if (touchImpactPhotos.matches) photo.focus({ preventScroll: true });
     });
-    return `${prefix}${formatted}${suffix}`;
-  };
-
-  const animateCounter = (element) => {
-    if (element.dataset.animated === "true") return;
-    element.dataset.animated = "true";
-
-    const target = Number(element.dataset.count || 0);
-    const decimals = Number(element.dataset.decimals || 0);
-    const prefix = element.dataset.prefix || "";
-    const suffix = element.dataset.suffix || "";
-    const duration = 1100;
-    const startTime = performance.now();
-    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-
-    const frame = (now) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const current = target * easeOutCubic(progress);
-      element.textContent = formatCount(current, decimals, prefix, suffix);
-
-      if (progress < 1) {
-        requestAnimationFrame(frame);
-      } else {
-        element.textContent = formatCount(target, decimals, prefix, suffix);
-      }
-    };
-
-    requestAnimationFrame(frame);
-  };
-
-  const counters = document.querySelectorAll(".count-up");
-  if ("IntersectionObserver" in window) {
-    const counterObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            counterObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.45 }
-    );
-    counters.forEach((counter) => counterObserver.observe(counter));
-  } else {
-    counters.forEach(animateCounter);
   }
 })();
+
+
+for (const sequence of document.querySelectorAll("[data-sequence]")) {
+  const panels = [...sequence.querySelectorAll("[data-sequence-panel]")];
+  const controls = [...sequence.querySelectorAll("[data-show]")];
+  const steps = sequence.querySelector(".sequence-steps");
+  const count = sequence.querySelector(".sequence-count");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0;
+
+  function show(index) {
+    current = (index + panels.length) % panels.length;
+    for (const [position, panel] of panels.entries()) {
+      const active = position === current;
+      panel.inert = !active;
+      panel.setAttribute("aria-hidden", String(!active));
+      panel.classList.toggle("is-active", active);
+    }
+    for (const control of controls) {
+      const position = Number(control.dataset.show);
+      control.setAttribute("aria-pressed", String(position === current));
+      if (count) control.toggleAttribute("data-complete", position < current);
+    }
+    if (count) {
+      count.textContent = [current + 1, panels.length].map((value) => String(value).padStart(2, "0")).join(" / ");
+    }
+    for (const line of sequence.querySelectorAll("[data-stage]")) {
+      line.classList.toggle("is-active", line.dataset.stage.split(" ").includes(String(current)));
+    }
+  }
+
+  function updateRotation() {
+    sequence.toggleAttribute("data-rotating", !motion.matches);
+    sequence.toggleAttribute("data-paused", document.hidden || sequence.matches(":hover, :focus-within"));
+  }
+
+  for (const control of controls) {
+    const select = () => show(Number(control.dataset.show));
+    control.addEventListener("click", select);
+    if (control.matches(".cycle-node")) {
+      control.setAttribute("tabindex", "0");
+      control.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") select();
+      });
+      control.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          select();
+        }
+      });
+    }
+  }
+  for (const button of sequence.querySelectorAll("[data-change]")) {
+    button.addEventListener("click", () => show(current + Number(button.dataset.change)));
+  }
+  steps.addEventListener("animationend", () => show(current + 1));
+  for (const event of ["pointerenter", "pointerleave", "focusin", "focusout"]) {
+    sequence.addEventListener(event, () => requestAnimationFrame(updateRotation));
+  }
+  document.addEventListener("visibilitychange", updateRotation);
+  motion.addEventListener("change", updateRotation);
+  sequence.querySelector(".sequence-controls").hidden = false;
+  sequence.dataset.ready = "";
+  show(0);
+  updateRotation();
+}

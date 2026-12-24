@@ -20,6 +20,51 @@
         ],
         "createdAt": "2026-11-05T01:04:07.015Z",
         "reason": "Agent: desktop and mobile renders show visible content insets supplied by the nested container gutters and footer padding; the outer wrapper is not the text boundary."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "frontend/vagas-e-carreira/index.html"
+        ],
+        "createdAt": "2026-12-24T20:58:08.711Z",
+        "reason": "Agent: browser measurements at 390px and 1440px confirmed at least 14px of section gutter and 20px of podcast text inset. The supplied design places the podcast photo flush with the card edge."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "frontend/programa-bolsa-de-permanencia/index.html"
+        ],
+        "createdAt": "2026-12-24T20:58:08.893Z",
+        "reason": "Agent: browser measurements at 390px and 1440px confirmed at least 14px of section gutter and 20px of inset around testimonial content and controls."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "frontend/quem-somos/index.html"
+        ],
+        "createdAt": "2026-12-24T20:58:09.088Z",
+        "reason": "Agent: browser measurements at 390px and 1440px confirmed the governance section has at least 14px of horizontal gutter and 48px of vertical spacing."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "frontend/index.html"
+        ],
+        "createdAt": "2026-12-24T21:31:23.924Z",
+        "reason": "Agent: Chromium text bounds at 320px, 390px, and 1440px confirm at least 14px inside section backgrounds, 12px in impact tiles, and 18px in testimonials. Nested containers provide the section gutters."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "frontend/programa-de-mentoria/index.html"
+        ],
+        "createdAt": "2026-12-24T21:31:24.138Z",
+        "reason": "Agent: Chromium text bounds at 320px, 390px, and 1440px confirm at least 14px inside colored sections and 18px inside the testimonial card. Nested containers provide the section gutters."
       }
     ]
   }

@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, EmailStr, Field, StringConstraints, field_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints, field_validator
 
 from .security import normalize_tax_id, validate_tax_id
 
@@ -55,6 +55,31 @@ class EngineeringCourse(str, Enum):
     CHEMICAL = "Engenharia Química"
     ENERGY_MANAGEMENT = "Engenharia de Gestão de Energia"
     SERVICES = "Engenharia de Serviços"
+
+
+class CommunityContact(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=120)]
+    email: Annotated[EmailStr, Field(max_length=254)]
+
+
+class AlumniRegistration(CommunityContact):
+    graduation_year: int = Field(strict=True, ge=1900, le=9999)
+    course: EngineeringCourse | Literal["Outro"]
+    other_course: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)] | None = None
+    updates: bool = False
+    events: bool = False
+    mentor: bool = False
+    talk: bool = False
+    jobs: bool = False
+    donate: bool = False
+
+
+class JobSubmission(CommunityContact):
+    company: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=160)]
+    kind: Literal["Estágio", "Emprego", "Trainee"]
+    description: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
 
 
 BOLETO_MIN_CENTS = 500

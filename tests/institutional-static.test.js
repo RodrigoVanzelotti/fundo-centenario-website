@@ -4,7 +4,10 @@ const assert = require('assert');
 const crypto = require('crypto');
 
 const routes = ['quem-somos', 'quem-apoia', 'projetos'];
-const programs = ['edital-de-projetos', 'programa-bolsa-de-permanencia'];
+const programs = [
+  'edital-de-projetos', 'programa-bolsa-de-permanencia', 'programa-de-mentoria',
+  'comunidade-alumni', 'vagas-e-carreira',
+];
 const pages = ['', 'como-apoiar', ...routes, ...programs];
 const navigation = [
   ['/projetos/', 'Projetos'],
@@ -13,10 +16,8 @@ const navigation = [
   ['/como-apoiar/', 'Apoiar o Fundo'],
 ];
 const sitemap = fs.readFileSync('frontend/sitemap.xml', 'utf8');
-const siteCss = fs.readFileSync('frontend/assets/css/site.css');
-const siteVersion = crypto.createHash('sha256').update(siteCss).digest('hex').slice(0, 12);
-const css = fs.readFileSync('frontend/assets/css/institutional.css', 'utf8');
-const cssVersion = crypto.createHash('sha256').update(css).digest('hex').slice(0, 12);
+const css = fs.readFileSync('frontend/assets/css/site.css', 'utf8').replace(/\r\n/g, '\n');
+const siteVersion = crypto.createHash('sha256').update(css).digest('hex').slice(0, 12);
 
 for (const page of pages) {
   const file = path.join('frontend', page, 'index.html');
@@ -34,9 +35,11 @@ for (const page of pages) {
     assert(!html.includes(`href="https://www.fundocentenario.com.br/${program}"`), `${file}: external internal page`);
   }
 
-  for (const [, attr, value] of html.matchAll(/\b(href|src)="([^"]+)"/g)) {
+  const localForms = { 'comunidade-alumni': '/api/alumni', 'vagas-e-carreira': '/api/vagas' };
+  for (const [, attr, value] of html.matchAll(/\b(href|src|action)="([^"]+)"/g)) {
     const url = new URL(value, `https://local.test/${page ? page + '/' : ''}`);
     if (url.origin !== 'https://local.test') continue;
+    if (attr === 'action' && value === localForms[page]) continue;
     let target = path.join('frontend', decodeURIComponent(url.pathname));
     if (url.pathname.endsWith('/')) target = path.join(target, 'index.html');
     assert(fs.existsSync(target), `${file}: missing ${attr} target ${value}`);
@@ -47,8 +50,7 @@ for (const page of pages) {
   }
   if (routes.includes(page) || programs.includes(page)) {
     assert(html.includes('class="skip-link"'));
-    assert(html.includes('/assets/css/institutional.css'));
-    assert(html.includes(`/assets/css/institutional.css?v=${cssVersion}`), `${file}: outdated stylesheet version`);
+    assert(!html.includes('/assets/css/institutional.css'), `${file}: use the shared stylesheet`);
     for (const name of ['reading-page', 'reading-content', 'reading-end', 'program-facts', 'application-steps', 'program-actions', 'program-note']) {
       if (new RegExp(`class="[^"]*\\b${name}\\b`).test(html)) {
         assert(new RegExp(`\\.${name}\\b`).test(css), `${file}: missing styles for ${name}`);

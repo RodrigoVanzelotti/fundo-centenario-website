@@ -15,11 +15,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=4fb40f777395" />
-  <link rel="stylesheet" href="/assets/css/institutional.css?v=0a1548ce6259" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=7cb41ee95f79" />
   <script defer src="/assets/js/site.js?v=4d829015d527"></script>
 </head>
-<body id="inicio" class="institutional-page reading-page">
+<body id="inicio" class="institutional-page reading-page editorial-page">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <!-- shared:header -->
   <header class="site-header" id="siteHeader">
@@ -42,26 +41,57 @@
   </header>
   <!-- /shared:header -->
   <main id="conteudo" tabindex="-1">
-    <section class="page-intro"><div class="container">
-      <nav class="breadcrumb" aria-label="Localização"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Projetos</span></nav>
-      <h1>Projetos</h1>
-      <p class="section-copy">Apoio a iniciativas e à permanência de estudantes na Escola de Engenharia da UFRGS.</p>
-    </div></section>
-    <div class="reading-content">
-      <section id="edital-projetos" aria-labelledby="edital-titulo">
-        <h2 id="edital-titulo">Edital de Projetos</h2>
-        <p>Recursos para tirar iniciativas da comunidade acadêmica do papel.</p>
-        <a href="/edital-de-projetos/">Ver critérios e participação</a>
-      </section>
-      <section id="bolsas-permanencia" aria-labelledby="bolsas-titulo">
-        <h2 id="bolsas-titulo">Bolsas de Permanência</h2>
-        <p>Apoio financeiro para estudantes de baixa renda seguirem na graduação.</p>
-        <a href="/programa-bolsa-de-permanencia/">Conhecer as bolsas</a>
-      </section>
-      <div class="support-box" data-support-card>
-        <a class="button button-light" href="/como-apoiar/">Apoiar o Fundo</a>
+    <header class="feature-opening">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Localização"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Projetos</span></nav>
+        <h1>Projetos</h1>
+        <p class="section-copy">Oportunidades para estudantes, professores e ex-alunos da Escola de Engenharia da UFRGS.</p>
       </div>
-    </div>
+    </header>
+    <section class="editorial-section ">
+      <div class="container">
+        <h2>Projetos e permanência estudantil</h2>
+        <div class="opportunity-grid opportunity-grid-two">
+        <a class="opportunity-card" id="edital-projetos" href="/edital-de-projetos/">
+          <span class="photo-frame"><img src="/assets/img/fundo/oportunidade-edital-de-projetos.webp" alt="" width="525" height="700" loading="lazy"></span>
+          <span class="content-label">Projetos e inovação</span>
+          <h3>Edital de Projetos</h3>
+          <p>Apoio financeiro total ou parcial para projetos ligados à Escola de Engenharia.</p>
+        </a>
+        <a class="opportunity-card" id="bolsas-permanencia" href="/programa-bolsa-de-permanencia/">
+          <span class="photo-frame"><img src="/assets/img/fundo/oportunidade-bolsas-de-permanencia.webp" alt="" width="700" height="525" loading="lazy"></span>
+          <span class="content-label">Permanência estudantil</span>
+          <h3>Bolsas de Permanência</h3>
+          <p>Auxílio mensal a alunos com mérito acadêmico e necessidade financeira.</p>
+        </a>
+        </div>
+      </div>
+    </section>
+    <section id="carreira" class="editorial-section editorial-tinted">
+      <div class="container">
+        <h2>Carreira e comunidade</h2>
+        <div class="opportunity-grid opportunity-grid-three">
+        <a class="opportunity-card" id="mentoria" href="/programa-de-mentoria/">
+          <span class="photo-frame"><img src="/assets/img/fundo/oportunidade-programa-de-mentoria.webp" alt="" width="700" height="350" loading="lazy"></span>
+          <span class="content-label">Carreira</span>
+          <h3>Programa de Mentoria</h3>
+          <p>Estudantes e ex-alunos conversam sobre carreira e trajetória.</p>
+        </a>
+        <a class="opportunity-card" id="alumni" href="/comunidade-alumni/">
+          <span class="photo-frame"><img src="/assets/img/fundo/oportunidade-comunidade-alumni.webp" alt="" width="700" height="474" loading="lazy"></span>
+          <span class="content-label">Comunidade</span>
+          <h3>Comunidade Alumni</h3>
+          <p>Eventos e oportunidades para quem se formou na Escola de Engenharia.</p>
+        </a>
+        <a class="opportunity-card" id="vagas" href="/vagas-e-carreira/">
+          <span class="photo-frame"><img src="/assets/img/fundo/oportunidade-vagas-e-carreira.webp" alt="" width="700" height="391" loading="lazy"></span>
+          <span class="content-label">Estágio e emprego</span>
+          <h3>Vagas e Carreira</h3>
+          <p>Grupo de vagas para alunos, espaço para empresas divulgarem oportunidades e o podcast do Fundo.</p>
+        </a>
+        </div>
+      </div>
+    </section>
   </main>
   <!-- shared:footer -->
   <footer class="footer" id="contato">
@@ -85,11 +115,14 @@
         <a href="/como-apoiar/">Como apoiar</a>
         <a href="/edital-de-projetos/">Edital de Projetos</a>
         <a href="/programa-bolsa-de-permanencia/">Bolsas</a>
+        <a href="/programa-de-mentoria/">Mentoria</a>
+        <a href="/comunidade-alumni/">Comunidade Alumni</a>
+        <a href="/vagas-e-carreira/">Vagas e Carreira</a>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© Fundo Centenário · Associação Fundo Patrimonial Escola de Engenharia</span>
-      <a href="#inicio">Voltar ao topo ↑</a>
+      <a href="#inicio">Voltar ao topo</a>
     </div>
   </footer>
   <!-- /shared:footer -->

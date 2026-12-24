@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vagas e Carreira | Fundo Centenário</title>
+  <meta name="description" content="Vagas, estágios e conversas sobre carreira para a comunidade de Engenharia da UFRGS." />
+  <link rel="canonical" href="https://fundocentenario.com.br/vagas-e-carreira/" />
+  <meta property="og:url" content="https://fundocentenario.com.br/vagas-e-carreira/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Vagas e Carreira | Fundo Centenário" />
+  <meta property="og:description" content="Vagas, estágios e conversas sobre carreira para a comunidade de Engenharia da UFRGS." />
+  <meta property="og:image" content="https://fundocentenario.com.br/assets/img/logo-horizontal-azul.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=7cb41ee95f79" />
+  <script defer src="/assets/js/site.js?v=4d829015d527"></script>
+  <script defer src="/assets/js/community.js"></script>
+</head>
+<body class="institutional-page editorial-page" id="inicio">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <!-- shared:header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Fundo Centenário, início">
+        <img class="official-logo" src="/assets/img/logo-horizontal-azul.png" width="1171" height="186" alt="" />
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span>
+      </button>
+
+      <nav class="nav" id="mainNav" aria-label="Navegação principal">
+        <a href="/projetos/" aria-current="page">Projetos</a>
+        <a href="/quem-somos/">Quem somos</a>
+        <a href="/quem-apoia/">Quem apoia</a>
+        <a class="button button-primary" href="/como-apoiar/">Apoiar o Fundo</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /shared:header -->
+  <main id="conteudo" tabindex="-1">
+    <header class="feature-opening feature-opening-careers">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Localização"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Vagas e Carreira</span></nav>
+        <h1>Vagas e Carreira</h1>
+        <div class="photo-frame"><img src="/assets/img/fundo/abertura-vagas-e-carreira.webp" alt="Alunos de Engenharia em sala, em uma palestra do Fundo Centenário" width="1920" height="987" fetchpriority="high"></div>
+      </div>
+    </header>
+    <section id="grupo-de-vagas" class="editorial-section">
+      <div class="container">
+        <h2>Grupo de Vagas e Indicações</h2>
+        
+<p class="section-copy">Uma iniciativa do Fundo Centenário para conectar estudantes de Engenharia da UFRGS com as melhores vagas de emprego e estágio. De estudante para estudante: quem está no grupo recebe e divulga oportunidades.</p>
+<p>As vagas são indicadas por alunos, ex-alunos e empresas da nossa rede. Os voluntários do Fundo fazem a curadoria e repassam as oportunidades que chegam de apoiadores e parceiros.</p>
+<div class="program-stats"><div class="program-stat"><b>191</b><span>membros no grupo</span></div><div class="program-stat"><b>75+</b><span>vagas divulgadas</span></div></div>
+<a class="button button-primary" href="https://chat.whatsapp.com/HIhBEew22Ij2QYJO5nvWbs" rel="noopener" target="_blank">Entrar no grupo de vagas</a>
+      </div>
+    </section>
+    <section id="divulgar-vaga" class="editorial-section editorial-tinted">
+      <div class="container">
+        <h2>Sua empresa tem uma vaga?</h2>
+        <p class="section-copy">Divulgue vagas de estágio e emprego para os alunos de Engenharia da UFRGS. Preencha a ficha abaixo ou escreva para <a href="mailto:fundocentenario@fundocentenario.com.br">fundocentenario@fundocentenario.com.br</a>.</p>
+        <form class="community-form" id="vagas-form" data-community-form="/api/vagas" method="post" action="/api/vagas">
+          <p class="form-full">O Fundo usa seus dados de contato para avaliar a vaga e esclarecer dúvidas sobre a divulgação.</p>
+          <label>Empresa<input type="text" name="company" placeholder="Nome da empresa" autocomplete="organization" minlength="2" maxlength="160" required></label>
+          <label>Nome do contato<input type="text" name="name" placeholder="Seu nome" autocomplete="name" minlength="3" maxlength="120" required></label>
+          <label>E-mail<input type="email" name="email" placeholder="voce@empresa.com" autocomplete="email" maxlength="254" required></label>
+          <label><span id="job-type-label">Tipo de vaga</span><select name="kind" aria-labelledby="job-type-label" required><option value="">Selecione o tipo de vaga</option><option>Estágio</option><option>Emprego</option><option>Trainee</option></select></label>
+          <label class="form-full">Descrição da vaga ou link<textarea name="description" placeholder="Cargo, área, local e como se candidatar" maxlength="4000" required></textarea></label>
+          <button class="button button-primary" type="submit" disabled>Enviar vaga</button>
+          <p class="form-status" role="alert"></p>
+          <noscript><p>Ative o JavaScript para enviar o formulário.</p></noscript>
+        </form>
+        <div class="form-confirmation" tabindex="-1" hidden>
+          <h3>Vaga enviada. A equipe do Fundo recebeu sua ficha para análise.</h3>
+        </div>
+      </div>
+    </section>
+    <section id="podcast" class="editorial-section">
+      <div class="container">
+        <div class="podcast-card">
+          <div class="podcast-copy"><img alt="Fundo Centenário" class="pod-l" height="186" loading="lazy" src="/assets/img/logo-horizontal-branco.png" width="1171"/><h2>Podcast Conectando Gerações</h2>
+            <p>Alunos e ex-alunos da Escola de Engenharia da UFRGS em conversas sobre carreira e trajetória.</p><a class="button podcast-button" href="https://open.spotify.com/show/6Hnjd8moXBLh6Y8YqAdReB" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"></path></svg>Ouvir no Spotify</a>
+          </div>
+          <a class="photo-frame podcast-photo" href="https://open.spotify.com/show/6Hnjd8moXBLh6Y8YqAdReB" aria-label="Ouvir o podcast Conectando Gerações no Spotify"><img src="/assets/img/fundo/podcast-conectando-geracoes.webp" alt="" width="640" height="360" loading="lazy"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- shared:footer -->
+  <footer class="footer" id="contato">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Fundo Centenário, início">
+          <img class="official-logo" src="/assets/img/logo-horizontal-branco.png" alt="" />
+        </a>
+        <p class="footer-note">Fundo patrimonial criado para fortalecer a Escola de Engenharia da UFRGS no longo prazo.</p>
+      </div>
+      <div class="footer-column">
+        <strong>Navegação</strong>
+        <a href="/projetos/">Oportunidades</a>
+        <a href="/#impacto">Impacto</a>
+        <a href="/quem-somos/#relatorios">Transparência</a>
+        <a href="/quem-somos/">Quem somos</a>
+        <a href="/quem-apoia/">Quem apoia</a>
+      </div>
+      <div class="footer-column">
+        <strong>Participar</strong>
+        <a href="/como-apoiar/">Como apoiar</a>
+        <a href="/edital-de-projetos/">Edital de Projetos</a>
+        <a href="/programa-bolsa-de-permanencia/">Bolsas</a>
+        <a href="/programa-de-mentoria/">Mentoria</a>
+        <a href="/comunidade-alumni/">Comunidade Alumni</a>
+        <a href="/vagas-e-carreira/">Vagas e Carreira</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© Fundo Centenário · Associação Fundo Patrimonial Escola de Engenharia</span>
+      <a href="#inicio">Voltar ao topo</a>
+    </div>
+  </footer>
+  <!-- /shared:footer -->
+</body>
+</html>

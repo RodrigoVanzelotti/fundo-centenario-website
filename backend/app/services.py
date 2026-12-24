@@ -64,7 +64,7 @@ class PaymentService:
 
     def allow_intent(self) -> bool:
         if self.repository:
-            return self.repository.allow_intent(self.settings.intent_limit_per_minute)
+            return self.repository.allow_submission("intents", self.settings.intent_limit_per_minute)
         with self._event_lock:
             minute, count = self._intent_budget
             now = int(time.time() // 60)

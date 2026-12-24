@@ -34,7 +34,8 @@ def cloud(monkeypatch, tmp_path, stripe_http):
     repository = FirestoreRepository(settings)
     provider = StripePaymentProvider(settings)
     service = PaymentService(settings, provider, repository)
-    payload = DonationIntentRequest(donor={"name": "Synthetic Donor", "email": "donor@example.com", "cpf": "52998224725"},
+    payload = DonationIntentRequest(donor={"name": "Synthetic Donor", "email": "donor@example.com", "cpf": "52998224725",
+                                           "engineering_course": "Engenharia Civil"},
                                     method="card_recurring", program="geral", amount_cents=10000)
     response = asyncio.run(service.create_intent(payload, str(uuid.uuid4())))
     pending = service.pending.get(response.donation_id)
@@ -54,6 +55,7 @@ def test_remote_pending_is_durable_without_pii_and_finalize_requires_payment(clo
     raw = repository.pending.ref(response.donation_id).get().to_dict()
     assert not any(field in str(raw) for field in (payload.donor.name, str(payload.donor.email), payload.donor.cpf))
     assert "donor" not in raw
+    assert payload.donor.engineering_course.value not in str(raw)
     restarted = PaymentService(settings, service.provider)
     assert restarted.get_status(response.donation_id, response.status_token).status == "pending"
     with pytest.raises(HTTPException) as error:
@@ -65,6 +67,7 @@ def test_remote_pending_is_durable_without_pii_and_finalize_requires_payment(clo
         service.finalize_after_restart(response.donation_id, "wrong", DonationFinalizeRequest(donor=payload.donor))
     status = service.finalize_after_restart(response.donation_id, response.status_token, DonationFinalizeRequest(donor=payload.donor))
     assert status.persisted
+    assert repository.donors.get_model(response.donation_id).engineering_course == payload.donor.engineering_course
     assert restarted.get_status(response.donation_id, response.status_token).persisted
     assert not list(settings.data_dir.glob("*.jsonl"))
 

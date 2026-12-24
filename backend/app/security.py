@@ -28,6 +28,27 @@ def validate_cpf(cpf: str) -> bool:
     return cpf[-2:] == f"{first}{second}"
 
 
+def normalize_tax_id(value: str) -> str:
+    normalized = re.sub(r"[./-]", "", value.strip())
+    return normalized.upper() if normalized.isascii() else normalized
+
+
+def validate_tax_id(tax_id: str) -> bool:
+    if re.fullmatch(r"[0-9]{11}", tax_id):
+        return validate_cpf(tax_id)
+    if not re.fullmatch(r"[A-Z0-9]{12}[0-9]{2}", tax_id) or tax_id == tax_id[0] * 14:
+        return False
+
+    def digit(base: str) -> int:
+        total = sum((ord(char) - 48) * (2 + index % 8) for index, char in enumerate(reversed(base)))
+        remainder = total % 11
+        return 0 if remainder < 2 else 11 - remainder
+
+    base = tax_id[:12]
+    first = digit(base)
+    return tax_id[-2:] == f"{first}{digit(base + str(first))}"
+
+
 def new_status_token() -> str:
     return secrets.token_urlsafe(32)
 

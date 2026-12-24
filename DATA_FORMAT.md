@@ -22,6 +22,8 @@ Uma linha JSON por contribuição confirmada:
 }
 ```
 
+O campo histórico `donor_cpf` guarda o CPF ou CNPJ normalizado, sem pontuação. Letras de CNPJs alfanuméricos são gravadas em maiúsculas.
+
 ## payment_confirmations.jsonl
 
 Usado para idempotência e recuperação. Não contém o questionário:
@@ -65,5 +67,7 @@ As coleções usam prefixo `fundo_` no banco `(default)`. IDs são SHA-256 dos i
 - `fundo_rate_limits`: contador global por minuto e timestamp `expires_at`; sem IP.
 
 Confirmação, fatura e primeiro pedido de envio são transacionais, assim como aquisição de email e finalização. Regras Firebase bloqueiam clientes; o SDK Python usa IAM. Migração, índices, TTL e retenção estão em [DEPLOYMENT.md](DEPLOYMENT.md).
+
+O registro confirmado pode incluir os dados opcionais de formação `engineering_course`, `graduation_year` (ano com quatro dígitos) e `graduation_institution`. O campo `anonymous` indica que o nome do doador não deve ser divulgado publicamente. O cadastro interno continua identificado. Registros antigos sem esses campos continuam válidos. Doações únicas por boleto usam `method: "boleto"`. O destino `desenvolvimento-insercao-profissional` é oferecido no formulário e os destinos históricos `mentoria` e `masterclasses-alumni` continuam legíveis.
 
 O valor histórico `pix_automatico` continua legível em registros existentes, mas não é aceito em novas intenções. Os nomes persistidos `provider_payment_id`, `provider_event_id` e `provider_subscription_id` foram preservados para evitar migração de dados.

@@ -63,7 +63,7 @@ Antes do pagamento são coletados:
 
 - nome;
 - e-mail;
-- CPF;
+- CPF ou CNPJ (numérico ou alfanumérico, com máscara automática e validação dos dígitos verificadores);
 - preferência principal de destinação;
 - opt-in opcional para comunicações institucionais.
 
@@ -139,7 +139,7 @@ No Cloud Run, use `STORAGE_BACKEND=firestore`, com projeto, identidade e banco p
 ## Testar pagamentos localmente
 
 1. Configure uma chave Stripe de teste e encaminhe os eventos pela Stripe CLI.
-2. Abra `/como-apoiar/`, escolha Pix, cartão pontual ou cartão mensal e preencha o questionário.
+2. Abra `/como-apoiar/` e preencha o formulário. Doações únicas aceitam Pix, cartão ou boleto. Doações mensais usam cartão.
 3. Conclua o pagamento no Checkout Stripe com os dados de teste oficiais.
 4. O webhook assinado confirma o pagamento; o retorno ao site consulta essa confirmação.
 5. O cadastro é persistido uma vez, somente após pagamento confirmado.

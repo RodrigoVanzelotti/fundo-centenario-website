@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from enum import Enum
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import BaseModel, EmailStr, Field, StringConstraints, field_validator
 
-from .security import normalize_cpf, validate_cpf
+from .security import normalize_tax_id, validate_tax_id
 
 
 class DonationProgram(str, Enum):
@@ -14,6 +14,7 @@ class DonationProgram(str, Enum):
     SCHOLARSHIPS = "bolsas-permanencia"
     MENTORING = "mentoria"
     ALUMNI = "masterclasses-alumni"
+    PROFESSIONAL_DEVELOPMENT = "desenvolvimento-insercao-profissional"
     GENERAL = "geral"
 
 
@@ -22,6 +23,7 @@ PROGRAM_LABELS: dict[DonationProgram, str] = {
     DonationProgram.SCHOLARSHIPS: "Programa de Bolsas de Permanência",
     DonationProgram.MENTORING: "Programa de Mentoria",
     DonationProgram.ALUMNI: "Masterclasses e conteúdo Alumni",
+    DonationProgram.PROFESSIONAL_DEVELOPMENT: "Programa de Desenvolvimento e Inserção Profissional",
     DonationProgram.GENERAL: "Contribuição geral",
 }
 
@@ -31,6 +33,32 @@ class PaymentMethod(str, Enum):
     PIX_AUTOMATIC = "pix_automatico"  # Historical records only; not accepted for new payments.
     CARD = "card"
     CARD_RECURRING = "card_recurring"
+    BOLETO = "boleto"
+
+
+class EngineeringCourse(str, Enum):
+    ENVIRONMENTAL = "Engenharia Ambiental"
+    CARTOGRAPHIC = "Engenharia Cartográfica e de Agrimensura"
+    CIVIL = "Engenharia Civil"
+    FOOD = "Engenharia de Alimentos"
+    COMPUTING = "Engenharia de Computação"
+    CONTROL = "Engenharia de Controle e Automação"
+    ENERGY = "Engenharia de Energia"
+    MATERIALS = "Engenharia de Materiais"
+    MINING = "Engenharia de Minas"
+    PRODUCTION = "Engenharia de Produção"
+    ELECTRICAL = "Engenharia Elétrica"
+    PHYSICAL = "Engenharia Física"
+    WATER = "Engenharia Hídrica"
+    MECHANICAL = "Engenharia Mecânica"
+    METALLURGICAL = "Engenharia Metalúrgica"
+    CHEMICAL = "Engenharia Química"
+    ENERGY_MANAGEMENT = "Engenharia de Gestão de Energia"
+    SERVICES = "Engenharia de Serviços"
+
+
+BOLETO_MIN_CENTS = 500
+BOLETO_MAX_CENTS = 4_999_999
 
 
 class DonorQuestionnaire(BaseModel):
@@ -38,6 +66,10 @@ class DonorQuestionnaire(BaseModel):
     email: EmailStr
     cpf: str
     communication_opt_in: bool = False
+    anonymous: bool = False
+    engineering_course: EngineeringCourse | None = None
+    graduation_year: int | None = Field(default=None, strict=True, ge=1000, le=9999)
+    graduation_institution: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)] | None = None
 
     @field_validator("name")
     @classmethod
@@ -49,17 +81,17 @@ class DonorQuestionnaire(BaseModel):
 
     @field_validator("cpf")
     @classmethod
-    def clean_cpf(cls, value: str) -> str:
-        normalized = normalize_cpf(value)
-        if not validate_cpf(normalized):
-            raise ValueError("CPF inválido.")
+    def clean_tax_id(cls, value: str) -> str:
+        normalized = normalize_tax_id(value)
+        if not validate_tax_id(normalized):
+            raise ValueError("CPF ou CNPJ inválido.")
         return normalized
 
 
 class DonationIntentRequest(BaseModel):
     donor: DonorQuestionnaire
     program: DonationProgram
-    method: Literal[PaymentMethod.PIX, PaymentMethod.CARD, PaymentMethod.CARD_RECURRING]
+    method: Literal[PaymentMethod.PIX, PaymentMethod.CARD, PaymentMethod.CARD_RECURRING, PaymentMethod.BOLETO]
     amount_cents: int = Field(strict=True, ge=100, le=99_999_999)
 
 
@@ -132,5 +164,9 @@ class ConfirmedDonationRecord(BaseModel):
     donor_email: str
     donor_cpf: str
     communication_opt_in: bool
+    anonymous: bool = False
+    engineering_course: EngineeringCourse | None = None
+    graduation_year: int | None = None
+    graduation_institution: str | None = None
     created_at: str
     confirmed_at: str
